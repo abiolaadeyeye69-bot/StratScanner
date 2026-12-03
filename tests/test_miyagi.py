@@ -274,3 +274,57 @@ def test_open_bar_not_yet_closed_is_dropped():
     out = miyagi_scan.run_miyagi(universe=uni, downloader=_downloader({"AAA": history()}),
                                  now=now, pause=0, save=False, tfs=["12H"])
     assert out["rows"] == []
+
+
+# ---------------------------------------------------------------- ATR
+def _rth_days(spec, start=date(2026, 11, 2)):
+    """spec: list of (high, low, close); one regular-session bar per day."""
+    out = []
+    for i, (h, l, c) in enumerate(spec):
+        d = start + timedelta(days=i)
+        out.append(hb(d, 9, 30, (h + l) / 2, h, l, c))
+    return out
+
+
+def _now_after(bars):
+    d = bars[-1].ts.astimezone(ET).date() + timedelta(days=1)
+    return datetime(d.year, d.month, d.day, 1, 0, tzinfo=ET).astimezone(UTC)
+
+
+def test_atr_needs_fifteen_sessions():
+    bars = _rth_days([(102, 100, 101)] * 14)
+    assert miyagi.daily_atr(bars, _now_after(bars)) is None
+    bars = _rth_days([(102, 100, 101)] * 15)
+    assert miyagi.daily_atr(bars, _now_after(bars)) == pytest.approx(2.0)
+
+
+def test_atr_uses_gap_from_previous_close():
+    spec = [(102, 100, 101)] * 15 + [(110, 108, 109)]      # gap up 7 above prev close 101 -> TR = 9
+    bars = _rth_days(spec)
+    trs = [2.0] * 14 + [9.0]
+    expect = sum(trs[:14]) / 14
+    expect = (expect * 13 + trs[14]) / 14
+    assert miyagi.daily_atr(bars, _now_after(bars)) == pytest.approx(expect)
+
+
+def test_atr_ignores_extended_hours_and_the_open_session():
+    bars = _rth_days([(102, 100, 101)] * 16)
+    # a huge pre-market print on day 10 must not count
+    d = date(2026, 11, 2) + timedelta(days=10)
+    bars.append(hb(d, 5, 0, 101, 150, 50, 101))
+    bars.sort(key=lambda b: b.ts)
+    assert miyagi.daily_atr(bars, _now_after(bars)) == pytest.approx(2.0)
+    # "now" during the last session (11:00 ET): that session is dropped, 15 remain
+    last_day = bars[-1].ts.astimezone(ET).date()
+    mid_day = datetime(last_day.year, last_day.month, last_day.day, 11, 0, tzinfo=ET).astimezone(UTC)
+    bars2 = [b for b in bars if b.ts <= mid_day]
+    assert miyagi.daily_atr(bars2, mid_day) == pytest.approx(2.0)
+
+
+def test_rows_carry_atr_and_pct_when_history_is_long_enough():
+    bars = _rth_days([(102, 100, 101)] * 16) + history()
+    bars.sort(key=lambda b: b.ts)
+    rows, _ = scan_symbol(bars, NOW_ARMED, tfs=("12H",))
+    assert rows and rows[0]["atr"] is not None and rows[0]["atr_pct"] is not None
+    rows2, _ = scan_symbol(history(), NOW_ARMED, tfs=("12H",))
+    assert "atr" not in rows2[0]
