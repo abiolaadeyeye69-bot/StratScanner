@@ -4,7 +4,7 @@ name: Miyagi 1-3-1 Scan (Stocks)
 # bars with extended hours. Universe comes from results/latest.json (the nightly
 # scan), so this job needs no API key.
 #
-# Two runs a day, both Tue-Sat / Mon-Fri in UTC terms:
+# Two runs a day (plus a backup slot for each), both Tue-Sat / Mon-Fri in UTC terms:
 #   01:43 UTC  = after the 20:00 ET extended-hours close (EDT and EST): picks up
 #                the 1-3-1 that completed on the day's last candle
 #   21:37 UTC  = after the 16:00 ET close (EDT and EST): scores the session
@@ -14,6 +14,10 @@ on:
   schedule:
     - cron: "43 1 * * 2-6"
     - cron: "37 21 * * 1-5"
+    # backups: GitHub drops scheduled runs now and then. A repeat run is harmless
+    # (same result, no commit when nothing changed).
+    - cron: "47 2 * * 2-6"
+    - cron: "52 22 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
