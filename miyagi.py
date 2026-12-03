@@ -369,6 +369,36 @@ def summarize(setups: list[Setup]) -> dict:
     return out
 
 
+def daily_atr(bars: list, now: datetime, n: int = 14) -> Optional[float]:
+    """ATR(n), Wilder smoothing, of REGULAR-SESSION daily candles built from the
+    hourly bars (09:30-16:00 ET only; extended hours are ignored). Needs n+1
+    completed sessions; today's session counts only after 16:00 ET. Seeded with
+    the simple average of the first n true ranges, so with ~40 sessions of history
+    it is close to, not identical to, a long-history TradingView ATR."""
+    now_et = now.astimezone(ET)
+    sess: dict[date, list] = {}
+    for b in bars:
+        et = b.ts.astimezone(ET)
+        if OPEN_MIN <= _minute(et) < EOD_MIN:
+            if et.date() == now_et.date() and _minute(now_et) < EOD_MIN:
+                continue                      # today's session is still open
+            sess.setdefault(et.date(), []).append(b)
+    days = sorted(sess)
+    if len(days) < n + 1:
+        return None
+    trs: list[float] = []
+    prev_close = sess[days[0]][-1].close
+    for d in days[1:]:
+        bs = sess[d]
+        hi, lo = max(x.high for x in bs), min(x.low for x in bs)
+        trs.append(max(hi - lo, abs(hi - prev_close), abs(lo - prev_close)))
+        prev_close = bs[-1].close
+    atr = sum(trs[:n]) / n
+    for tr in trs[n:]:
+        atr = (atr * (n - 1) + tr) / n
+    return atr
+
+
 def scan_symbol(bars: list, now: datetime, spx: bool = False,
                 tfs: tuple = ("12H", "6H"), live_days: int = 6) -> tuple[list[dict], dict]:
     """(rows, per-tf stats) for one symbol. A row is the latest setup if it is
@@ -378,6 +408,7 @@ def scan_symbol(bars: list, now: datetime, spx: bool = False,
     if not bars:
         return rows, {}
     last = bars[-1].close
+    atr = daily_atr(bars, now)
     for tf in tfs:
         candles = build_candles(bars, tf, spx)
         if len(candles) < 4:
@@ -393,5 +424,9 @@ def scan_symbol(bars: list, now: datetime, spx: bool = False,
         if s.stage != "done" or (now - ref) <= timedelta(days=live_days):
             if s.result == "EXPIRED":
                 continue
-            rows.append(setup_row(s, last))
+            row = setup_row(s, last)
+            if atr is not None:
+                row["atr"] = round(atr, 4)
+                row["atr_pct"] = round(atr / last * 100, 2) if last else None
+            rows.append(row)
     return rows, {tf: summarize(v) for tf, v in stats.items()}

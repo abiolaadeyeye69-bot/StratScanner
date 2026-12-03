@@ -5,15 +5,15 @@ name: Miyagi 1-3-1 Scan (Stocks)
 # scan), so this job needs no API key.
 #
 # Two runs a day, both Tue-Sat / Mon-Fri in UTC terms:
-#   01:15 UTC  = after the 20:00 ET extended-hours close (EDT and EST): picks up
+#   01:43 UTC  = after the 20:00 ET extended-hours close (EDT and EST): picks up
 #                the 1-3-1 that completed on the day's last candle
-#   21:20 UTC  = after the 16:00 ET close (EDT and EST): scores the session
+#   21:37 UTC  = after the 16:00 ET close (EDT and EST): scores the session
 #                (fill / PT1 / PT2 / flip / no fill)
 
 on:
   schedule:
-    - cron: "15 1 * * 2-6"
-    - cron: "20 21 * * 1-5"
+    - cron: "43 1 * * 2-6"
+    - cron: "37 21 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
