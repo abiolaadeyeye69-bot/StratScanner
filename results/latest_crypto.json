@@ -1,6 +1,6 @@
 {
-  "scan_date": "2026-12-07",
-  "timestamp": "2026-12-08T11:50:40.611926",
+  "scan_date": "2026-12-08",
+  "timestamp": "2026-12-09T12:42:45.719322",
   "config": {
     "timeframes": [
       "M",
@@ -20,21 +20,21 @@
     ]
   },
   "summary": {
-    "tickers_scanned": 84,
-    "total_signals": 189,
-    "total_dominos": 26,
-    "bullish_signals": 31,
-    "bearish_signals": 48,
-    "neutral_signals": 110,
+    "tickers_scanned": 81,
+    "total_signals": 196,
+    "total_dominos": 18,
+    "bullish_signals": 43,
+    "bearish_signals": 52,
+    "neutral_signals": 101,
     "total_sfp_signals": 4,
-    "sfp_formed": 4,
-    "sfp_confirmed": 0,
-    "total_bf_signals": 23,
-    "bf_reclaimed": 20,
-    "bf_target_hit": 3,
-    "bf_active_long": 79,
-    "bf_active_short": 39,
-    "bf_reversals": 14,
+    "sfp_formed": 3,
+    "sfp_confirmed": 1,
+    "total_bf_signals": 28,
+    "bf_reclaimed": 17,
+    "bf_target_hit": 11,
+    "bf_active_long": 70,
+    "bf_active_short": 44,
+    "bf_reversals": 16,
     "sector_rotation_tracked": 0,
     "sector_rotation_skipped": 0,
     "gex_tracked": 0,
@@ -46,24 +46,7 @@
       "panel": {
         "M": "2D",
         "W": "1",
-        "D": "2U"
-      },
-      "ftfc_up": false,
-      "ftfc_down": false,
-      "signals": [
-        {
-          "combo": "2d-1u",
-          "direction": "neutral",
-          "signal_type": "inside_bar"
-        }
-      ]
-    },
-    {
-      "ticker": "ETH-USD",
-      "panel": {
-        "M": "2D",
-        "W": "1",
-        "D": "F2U"
+        "D": "1"
       },
       "ftfc_up": false,
       "ftfc_down": false,
@@ -74,9 +57,36 @@
           "signal_type": "inside_bar"
         },
         {
-          "combo": "2u-F2u",
-          "direction": "bearish",
+          "combo": "2u-1d",
+          "direction": "neutral",
+          "signal_type": "inside_bar"
+        }
+      ]
+    },
+    {
+      "ticker": "ETH-USD",
+      "panel": {
+        "M": "2D",
+        "W": "1",
+        "D": "F2D"
+      },
+      "ftfc_up": false,
+      "ftfc_down": true,
+      "signals": [
+        {
+          "combo": "2d-1d",
+          "direction": "neutral",
+          "signal_type": "inside_bar"
+        },
+        {
+          "combo": "F2u-F2d",
+          "direction": "bullish",
           "signal_type": "failing_2"
+        },
+        {
+          "combo": "F2u-F2d",
+          "direction": "bearish",
+          "signal_type": "22_reversal"
         }
       ]
     }
@@ -84,40 +94,6 @@
   "signals": [
     {
       "ticker": "AAVE-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
-      "trigger": null,
-      "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "AAVE-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 76.28392791748047,
-      "stop": null,
-      "mag": 71.42044067382812,
-      "exh": 71.42044067382812,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ADA-USD",
       "tf": "W",
       "direction": "neutral",
       "signal_type": "inside_bar",
@@ -135,20 +111,37 @@
     },
     {
       "ticker": "ADA-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.12125799804925919,
+      "tf": "W",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2d-1d",
+      "trigger": null,
       "stop": null,
-      "mag": 0.11373800039291382,
-      "exh": 0.11373800039291382,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
+      "in_force": false,
       "c1_f2": false
+    },
+    {
+      "ticker": "ADA-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.1276179999113083,
+      "stop": null,
+      "mag": 0.12125799804925919,
+      "exh": 0.11373800039291382,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": true
     },
     {
       "ticker": "AERO-USD",
@@ -170,18 +163,35 @@
     {
       "ticker": "AERO-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "outside_bar",
-      "pattern_tag": "outside_bar",
-      "combo": "2u-3d",
-      "trigger": 0.31113800406455994,
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "3_failed_2",
+      "combo": "3d-F2d",
+      "trigger": 0.33722200989723206,
       "stop": null,
-      "mag": 0.27984899282455444,
-      "exh": 0.27984899282455444,
+      "mag": 0.3311930000782013,
+      "exh": 0.4112659990787506,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "ALGO-USD",
+      "tf": "M",
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2d-F2u",
+      "trigger": 0.06973399966955185,
+      "stop": null,
+      "mag": 0.09032999724149704,
+      "exh": null,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -190,15 +200,15 @@
       "direction": "bullish",
       "signal_type": "22_reversal",
       "pattern_tag": "22_reversal",
-      "combo": "2d-2u",
+      "combo": "2d-F2u",
       "trigger": 0.10131300240755081,
-      "stop": null,
+      "stop": 0.13994400203227997,
       "mag": 0.14257700741291046,
       "exh": 0.14257700741291046,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
+      "in_force": false,
       "c1_f2": false
     },
     {
@@ -217,23 +227,6 @@
       "ftfc": false,
       "in_force": false,
       "c1_f2": false
-    },
-    {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "22_reversal",
-      "pattern_tag": "22_reversal",
-      "combo": "F2u-2d",
-      "trigger": 0.11780299991369247,
-      "stop": null,
-      "mag": 0.09471400082111359,
-      "exh": 0.07811500132083893,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": true
     },
     {
       "ticker": "APT-USD",
@@ -273,9 +266,9 @@
       "ticker": "APT-USD",
       "tf": "D",
       "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
+      "signal_type": "double_inside_bar",
+      "pattern_tag": "double_inside_bar",
+      "combo": "2-1-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -284,23 +277,6 @@
       "shooter": false,
       "ftfc": false,
       "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ARB-USD",
-      "tf": "M",
-      "direction": "bullish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2d-F2d",
-      "trigger": 0.18682199716567993,
-      "stop": null,
-      "mag": 0.21066699922084808,
-      "exh": 0.25453099608421326,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
       "c1_f2": false
     },
     {
@@ -323,18 +299,18 @@
     {
       "ticker": "ARB-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "2-1-2d",
+      "trigger": 0.10371100157499313,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.09914900362491608,
+      "exh": 0.09001699835062027,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -357,70 +333,53 @@
     {
       "ticker": "ASTER-USD",
       "tf": "D",
-      "direction": "bullish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2d",
-      "trigger": 0.3996649980545044,
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "F2d-1u",
+      "trigger": null,
       "stop": null,
-      "mag": 0.3909499943256378,
-      "exh": 0.5104920268058777,
+      "mag": null,
+      "exh": null,
+      "hammer": true,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
+    },
+    {
+      "ticker": "ATOM-USD",
+      "tf": "W",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2d-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
+      "in_force": false,
       "c1_f2": false
     },
     {
-      "ticker": "ASTER-USD",
+      "ticker": "ATOM-USD",
       "tf": "D",
       "direction": "bearish",
       "signal_type": "22_reversal",
       "pattern_tag": "22_reversal",
-      "combo": "2u-F2d",
-      "trigger": 0.3834730088710785,
-      "stop": 0.37787899374961853,
-      "mag": 0.33495599031448364,
-      "exh": 0.3306509852409363,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ATOM-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
-      "trigger": null,
+      "combo": "F2u-2d",
+      "trigger": 1.0302870273590088,
       "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ATOM-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.9769290089607239,
-      "stop": null,
-      "mag": 0.9111199975013733,
+      "mag": 0.9769290089607239,
       "exh": 0.9043989777565002,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "AVAX-USD",
@@ -428,7 +387,7 @@
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
+      "combo": "2d-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -442,19 +401,36 @@
     {
       "ticker": "AVAX-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 5.3463640213012695,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 5.836819171905518,
       "stop": null,
-      "mag": 5.0437798500061035,
+      "mag": 5.759483814239502,
+      "exh": 6.700022220611572,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "AVAX-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 5.577974796295166,
+      "stop": 5.5498151779174805,
+      "mag": 5.3463640213012695,
       "exh": 5.0437798500061035,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "BCH-USD",
@@ -491,6 +467,23 @@
       "c1_f2": false
     },
     {
+      "ticker": "BCH-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2u-F2u",
+      "trigger": 178.5808563232422,
+      "stop": null,
+      "mag": 157.45030212402344,
+      "exh": 149.81700134277344,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
       "ticker": "BNB-USD",
       "tf": "W",
       "direction": "neutral",
@@ -511,18 +504,18 @@
       "ticker": "BNB-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 424.2877197265625,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 446.060302734375,
       "stop": null,
-      "mag": 407.5902099609375,
+      "mag": 424.2877197265625,
       "exh": 407.5902099609375,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "BONK-USD",
@@ -588,42 +581,42 @@
       "exh": 24.383825302124023,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
+      "ftfc": true,
       "in_force": true,
       "c1_f2": false
     },
     {
       "ticker": "BSV-USD",
       "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "F2d-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2d-2u",
+      "trigger": 14.536181449890137,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 14.660472869873047,
+      "exh": 24.383825302124023,
       "hammer": true,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": true
     },
     {
       "ticker": "BSV-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "inside_continuation",
+      "pattern_tag": "inside_continuation",
+      "combo": "2-1-2u",
+      "trigger": 14.15976619720459,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 14.323248863220215,
+      "exh": 14.323248863220215,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -644,6 +637,23 @@
       "c1_f2": false
     },
     {
+      "ticker": "BTC-USD",
+      "tf": "D",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2u-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": false
+    },
+    {
       "ticker": "CAKE-USD",
       "tf": "W",
       "direction": "neutral",
@@ -663,19 +673,36 @@
     {
       "ticker": "CAKE-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 1.2489550113677979,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 1.3763049840927124,
       "stop": null,
-      "mag": 1.1844840049743652,
+      "mag": 1.3757719993591309,
+      "exh": 1.585976004600525,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "CAKE-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 1.309183955192566,
+      "stop": 1.2917139530181885,
+      "mag": 1.2489550113677979,
       "exh": 1.1844840049743652,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "CC-USD",
@@ -698,72 +725,21 @@
       "ticker": "CC-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.06900200247764587,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.06984599679708481,
       "stop": null,
-      "mag": 0.06142299994826317,
+      "mag": 0.06900200247764587,
       "exh": 0.06142299994826317,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "CRV-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
-      "trigger": null,
-      "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "CRV-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "1_failed_2",
-      "combo": "1d-F2u",
-      "trigger": 0.12436600029468536,
-      "stop": null,
-      "mag": 0.11951900273561478,
-      "exh": 0.11951900273561478,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "CRV-USD",
-      "tf": "D",
-      "direction": "bullish",
-      "signal_type": "inside_reversal",
-      "pattern_tag": "inside_reversal",
-      "combo": "1d-F2u",
-      "trigger": 0.1322540044784546,
-      "stop": 0.1328669935464859,
-      "mag": 0.1352439969778061,
-      "exh": 0.17773999273777008,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "DASH-USD",
       "tf": "W",
       "direction": "neutral",
       "signal_type": "inside_bar",
@@ -780,21 +756,55 @@
       "c1_f2": false
     },
     {
-      "ticker": "DASH-USD",
+      "ticker": "CRV-USD",
       "tf": "D",
       "direction": "bearish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 27.387374877929688,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2u",
+      "trigger": 0.12661799788475037,
       "stop": null,
-      "mag": 25.69867706298828,
-      "exh": 25.69867706298828,
+      "mag": 0.12436600029468536,
+      "exh": 0.11951900273561478,
+      "hammer": false,
+      "shooter": true,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "DASH-USD",
+      "tf": "W",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2d-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
+      "in_force": false,
       "c1_f2": false
+    },
+    {
+      "ticker": "DASH-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 29.045473098754883,
+      "stop": null,
+      "mag": 27.387374877929688,
+      "exh": 25.69867706298828,
+      "hammer": false,
+      "shooter": true,
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": true
     },
     {
       "ticker": "DOGE-USD",
@@ -817,18 +827,18 @@
       "ticker": "DOGE-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.04448699951171875,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.04854400083422661,
       "stop": null,
-      "mag": 0.04182000085711479,
+      "mag": 0.04448699951171875,
       "exh": 0.04182000085711479,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "DOT-USD",
@@ -850,15 +860,32 @@
     {
       "ticker": "DOT-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1u",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1u-F2u",
+      "trigger": 0.5103480219841003,
       "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
+      "mag": 0.502564013004303,
+      "exh": 0.46336299180984497,
+      "hammer": true,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "DOT-USD",
+      "tf": "D",
+      "direction": "bullish",
+      "signal_type": "inside_continuation",
+      "pattern_tag": "inside_continuation",
+      "combo": "1u-F2u",
+      "trigger": 0.5322819948196411,
+      "stop": 0.5438039898872375,
+      "mag": 0.5364450216293335,
+      "exh": 0.5364450216293335,
+      "hammer": true,
       "shooter": false,
       "ftfc": false,
       "in_force": false,
@@ -866,35 +893,69 @@
     },
     {
       "ticker": "ENA-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "F2d-1d",
-      "trigger": null,
+      "tf": "M",
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2d-F2d",
+      "trigger": 0.1903039962053299,
       "stop": null,
-      "mag": null,
+      "mag": 0.2774749994277954,
+      "exh": 0.29311901330947876,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "W",
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "double_failed_2",
+      "combo": "F2d-F2u",
+      "trigger": 0.08025600016117096,
+      "stop": null,
+      "mag": 0.09070699661970139,
       "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "W",
+      "direction": "bullish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2d-F2u",
+      "trigger": 0.11072400212287903,
+      "stop": 0.11173500120639801,
+      "mag": 0.11492700129747391,
+      "exh": 0.29311901330947876,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": true,
       "in_force": false,
       "c1_f2": true
     },
     {
       "ticker": "ENA-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "outside_bar",
+      "pattern_tag": "1_3",
+      "combo": "2-1-3u",
+      "trigger": 0.09345799684524536,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.0952949970960617,
+      "exh": 0.0952949970960617,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
+      "ftfc": true,
       "in_force": false,
       "c1_f2": false
     },
@@ -918,19 +979,36 @@
     {
       "ticker": "ENS-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 2.6222939491271973,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 2.9366021156311035,
       "stop": null,
-      "mag": 2.5085599422454834,
+      "mag": 2.9100089073181152,
+      "exh": 3.501183032989502,
+      "hammer": false,
+      "shooter": true,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "ENS-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 2.811439037322998,
+      "stop": 2.789815902709961,
+      "mag": 2.6222939491271973,
       "exh": 2.5085599422454834,
       "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "shooter": true,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "ETC-USD",
@@ -950,12 +1028,29 @@
       "c1_f2": false
     },
     {
+      "ticker": "ETC-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2u-F2u",
+      "trigger": 4.606720924377441,
+      "stop": null,
+      "mag": 4.302971839904785,
+      "exh": 3.9985239505767822,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
       "ticker": "ETH-USD",
       "tf": "W",
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "2d-1u",
+      "combo": "2d-1d",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -969,19 +1064,36 @@
     {
       "ticker": "ETH-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 1326.580078125,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 1516.71337890625,
       "stop": null,
-      "mag": 1245.5218505859375,
-      "exh": 1245.5218505859375,
+      "mag": 1462.478759765625,
+      "exh": 1722.6072998046875,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": false,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
+    },
+    {
+      "ticker": "ETH-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 1415.88232421875,
+      "stop": 1406.1273193359375,
+      "mag": 1326.580078125,
+      "exh": 1245.5218505859375,
+      "hammer": false,
+      "shooter": true,
+      "ftfc": true,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "ETHFI-USD",
@@ -1004,12 +1116,12 @@
       "ticker": "ETHFI-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "double_failed_2",
-      "combo": "F2u-F2u",
-      "trigger": 0.36322900652885437,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.3646329939365387,
       "stop": null,
-      "mag": 0.34602001309394836,
+      "mag": 0.36322900652885437,
       "exh": 0.34022200107574463,
       "hammer": false,
       "shooter": false,
@@ -1018,40 +1130,6 @@
       "c1_f2": true
     },
     {
-      "ticker": "FET-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
-      "trigger": null,
-      "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "FET-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "inside_continuation",
-      "pattern_tag": "inside_continuation",
-      "combo": "F2-1-2d",
-      "trigger": 0.09219200164079666,
-      "stop": null,
-      "mag": 0.08918499946594238,
-      "exh": 0.08918499946594238,
-      "hammer": false,
-      "shooter": true,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
       "ticker": "FIL-USD",
       "tf": "W",
       "direction": "neutral",
@@ -1072,18 +1150,18 @@
       "ticker": "FIL-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.39010798931121826,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.40271100401878357,
       "stop": null,
-      "mag": 0.3717930018901825,
+      "mag": 0.39010798931121826,
       "exh": 0.3717930018901825,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "FLOKI-USD",
@@ -1106,9 +1184,9 @@
       "ticker": "FLOKI-USD",
       "tf": "D",
       "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
+      "signal_type": "double_inside_bar",
+      "pattern_tag": "double_inside_bar",
+      "combo": "2-1-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -1125,7 +1203,7 @@
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "2d-1u",
+      "combo": "2d-1d",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -1140,35 +1218,18 @@
       "ticker": "GRT-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.013942999765276909,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.014644999988377094,
       "stop": null,
-      "mag": 0.012741999700665474,
+      "mag": 0.013942999765276909,
       "exh": 0.012652000412344933,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
+      "ftfc": true,
       "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "HBAR-USD",
-      "tf": "M",
-      "direction": "bullish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2d-F2d",
-      "trigger": 0.0738309994339943,
-      "stop": null,
-      "mag": 0.10678800195455551,
-      "exh": 0.13057200610637665,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "HBAR-USD",
@@ -1190,19 +1251,19 @@
     {
       "ticker": "HBAR-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "F2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "F2-1-2d",
+      "trigger": 0.049059998244047165,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.0483659990131855,
+      "exh": 0.04035799950361252,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": true
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": false
     },
     {
       "ticker": "HTX-USD",
@@ -1292,17 +1353,17 @@
     {
       "ticker": "HYPE-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "outside_bar",
-      "pattern_tag": "outside_bar",
-      "combo": "2u-3d",
-      "trigger": 58.75364685058594,
+      "direction": "neutral",
+      "signal_type": "outside_then_inside",
+      "pattern_tag": "3_1",
+      "combo": "3-1u",
+      "trigger": null,
       "stop": null,
-      "mag": 54.96425247192383,
-      "exh": 54.96425247192383,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
+      "ftfc": false,
       "in_force": false,
       "c1_f2": false
     },
@@ -1326,18 +1387,18 @@
     {
       "ticker": "ICP-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "2-1-2d",
+      "trigger": 1.604295015335083,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 1.5479919910430908,
+      "exh": 1.3840060234069824,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -1358,23 +1419,6 @@
       "c1_f2": false
     },
     {
-      "ticker": "IMX-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "22_reversal",
-      "pattern_tag": "22_reversal",
-      "combo": "2u-2d",
-      "trigger": 0.07406199723482132,
-      "stop": null,
-      "mag": 0.06876199692487717,
-      "exh": 0.06876199692487717,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
       "ticker": "INJ-USD",
       "tf": "W",
       "direction": "neutral",
@@ -1394,18 +1438,18 @@
     {
       "ticker": "INJ-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "2-1-2d",
+      "trigger": 5.159999847412109,
       "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
+      "mag": 4.7657470703125,
+      "exh": 4.452071189880371,
+      "hammer": true,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -1460,23 +1504,6 @@
       "c1_f2": false
     },
     {
-      "ticker": "JST-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.1352970004081726,
-      "stop": null,
-      "mag": 0.13304199278354645,
-      "exh": 0.13304199278354645,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
       "ticker": "JTO-USD",
       "tf": "W",
       "direction": "neutral",
@@ -1496,19 +1523,19 @@
     {
       "ticker": "JTO-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "F2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "F2-1-2d",
+      "trigger": 0.15534600615501404,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.15343399345874786,
+      "exh": 0.14775000512599945,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": true
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": false
     },
     {
       "ticker": "KAS-USD",
@@ -1552,7 +1579,7 @@
       "pattern_tag": "22_reversal",
       "combo": "F2d-F2u",
       "trigger": 0.026876000687479973,
-      "stop": 0.02793700061738491,
+      "stop": 0.029200000688433647,
       "mag": 0.029200000688433647,
       "exh": 0.029200000688433647,
       "hammer": true,
@@ -1562,38 +1589,55 @@
       "c1_f2": true
     },
     {
-      "ticker": "LDO-USD",
-      "tf": "W",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
-      "trigger": null,
-      "stop": null,
-      "mag": null,
-      "exh": null,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "LDO-USD",
+      "ticker": "KAS-USD",
       "tf": "D",
       "direction": "bearish",
       "signal_type": "failing_2",
       "pattern_tag": "failed_2",
       "combo": "2u-F2u",
-      "trigger": 0.18449099361896515,
+      "trigger": 0.025397000834345818,
       "stop": null,
-      "mag": 0.16940699517726898,
-      "exh": 0.16940699517726898,
+      "mag": 0.022401999682188034,
+      "exh": 0.01976899988949299,
       "hammer": false,
-      "shooter": false,
-      "ftfc": true,
+      "shooter": true,
+      "ftfc": false,
       "in_force": true,
       "c1_f2": false
+    },
+    {
+      "ticker": "LDO-USD",
+      "tf": "W",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2d-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": false
+    },
+    {
+      "ticker": "LDO-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.19708499312400818,
+      "stop": null,
+      "mag": 0.18449099361896515,
+      "exh": 0.16940699517726898,
+      "hammer": false,
+      "shooter": true,
+      "ftfc": true,
+      "in_force": true,
+      "c1_f2": true
     },
     {
       "ticker": "LINK-USD",
@@ -1616,49 +1660,15 @@
       "ticker": "LINK-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "double_failed_2",
-      "combo": "F2u-F2u",
-      "trigger": 7.261712074279785,
-      "stop": null,
-      "mag": 6.918377876281738,
-      "exh": 6.918377876281738,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": true
-    },
-    {
-      "ticker": "LIT-USD",
-      "tf": "W",
-      "direction": "bullish",
-      "signal_type": "failing_2",
-      "pattern_tag": "3_failed_2",
-      "combo": "3d-F2d",
-      "trigger": 2.9999399185180664,
-      "stop": null,
-      "mag": 2.9076778888702393,
-      "exh": 3.5598630905151367,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "LIT-USD",
-      "tf": "D",
-      "direction": "bearish",
       "signal_type": "22_reversal",
       "pattern_tag": "22_reversal",
       "combo": "F2u-2d",
-      "trigger": 2.05957293510437,
+      "trigger": 7.397499084472656,
       "stop": null,
-      "mag": 1.9554530382156372,
-      "exh": 1.8729909658432007,
+      "mag": 7.261712074279785,
+      "exh": 6.918377876281738,
       "hammer": false,
-      "shooter": true,
+      "shooter": false,
       "ftfc": true,
       "in_force": true,
       "c1_f2": true
@@ -1678,6 +1688,23 @@
       "shooter": false,
       "ftfc": false,
       "in_force": false,
+      "c1_f2": false
+    },
+    {
+      "ticker": "LTC-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2u-F2u",
+      "trigger": 34.50707244873047,
+      "stop": null,
+      "mag": 32.126792907714844,
+      "exh": 31.29193115234375,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -1717,19 +1744,19 @@
     {
       "ticker": "LUNC-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 3.600000127335079e-05,
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "F2u-1d",
+      "trigger": null,
       "stop": null,
-      "mag": 3.5000000934815034e-05,
+      "mag": null,
       "exh": null,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "MNT-USD",
@@ -1752,35 +1779,18 @@
       "ticker": "MNT-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "1_failed_2",
-      "combo": "1u-F2u",
-      "trigger": 0.25606900453567505,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.2626569867134094,
       "stop": null,
-      "mag": 0.24479499459266663,
+      "mag": 0.25606900453567505,
       "exh": 0.22330200672149658,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "MNT-USD",
-      "tf": "D",
-      "direction": "bullish",
-      "signal_type": "inside_continuation",
-      "pattern_tag": "inside_continuation",
-      "combo": "1u-F2u",
-      "trigger": 0.28174200654029846,
-      "stop": 0.2856009900569916,
-      "mag": 0.3174920082092285,
-      "exh": 0.40376099944114685,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "MON-USD",
@@ -1802,18 +1812,18 @@
     {
       "ticker": "MON-USD",
       "tf": "D",
-      "direction": "bullish",
-      "signal_type": "outside_bar",
-      "pattern_tag": "1_3",
-      "combo": "2-1-1-3u",
-      "trigger": 0.007788999937474728,
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "3_failed_2",
+      "combo": "3u-F2u",
+      "trigger": 0.007081999909132719,
       "stop": null,
-      "mag": 0.008142000064253807,
-      "exh": 0.00991200003772974,
+      "mag": 0.007296000141650438,
+      "exh": 0.006994999945163727,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": false,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -1836,18 +1846,18 @@
     {
       "ticker": "MORPHO-USD",
       "tf": "D",
-      "direction": "bullish",
-      "signal_type": "outside_bar",
-      "pattern_tag": "outside_bar",
-      "combo": "2d-3u",
-      "trigger": 1.2940870523452759,
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "3_failed_2",
+      "combo": "3u-F2u",
+      "trigger": 1.1725059747695923,
       "stop": null,
-      "mag": 1.469836950302124,
-      "exh": 1.6465790271759033,
+      "mag": 1.2062100172042847,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": false,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -1887,15 +1897,15 @@
     {
       "ticker": "NEAR-USD",
       "tf": "D",
-      "direction": "bullish",
+      "direction": "bearish",
       "signal_type": "failing_2",
       "pattern_tag": "double_failed_2",
-      "combo": "F2u-F2d",
-      "trigger": 3.0218350887298584,
+      "combo": "F2d-F2u",
+      "trigger": 2.7218809127807617,
       "stop": null,
-      "mag": 2.947935104370117,
-      "exh": 3.550110101699829,
-      "hammer": false,
+      "mag": 2.7904438972473145,
+      "exh": 2.5223751068115234,
+      "hammer": true,
       "shooter": false,
       "ftfc": false,
       "in_force": true,
@@ -1904,15 +1914,15 @@
     {
       "ticker": "NEAR-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "22_reversal",
       "pattern_tag": "22_reversal",
-      "combo": "F2u-F2d",
-      "trigger": 2.7904438972473145,
-      "stop": 2.7218809127807617,
-      "mag": 2.5223751068115234,
-      "exh": 2.5223751068115234,
-      "hammer": false,
+      "combo": "F2d-F2u",
+      "trigger": 2.939790964126587,
+      "stop": 3.0344059467315674,
+      "mag": 3.0218350887298584,
+      "exh": 3.0218350887298584,
+      "hammer": true,
       "shooter": false,
       "ftfc": false,
       "in_force": false,
@@ -1956,34 +1966,17 @@
       "ticker": "NIGHT-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "double_failed_2",
-      "combo": "F2d-F2u",
-      "trigger": 0.04222799837589264,
-      "stop": null,
-      "mag": 0.04224700108170509,
-      "exh": 0.03924499824643135,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": true
-    },
-    {
-      "ticker": "NIGHT-USD",
-      "tf": "D",
-      "direction": "bullish",
       "signal_type": "22_reversal",
       "pattern_tag": "22_reversal",
-      "combo": "F2d-F2u",
-      "trigger": 0.04633999988436699,
-      "stop": 0.04687799885869026,
-      "mag": 0.04723700135946274,
-      "exh": 0.05813800171017647,
+      "combo": "F2u-2d",
+      "trigger": 0.04475799947977066,
+      "stop": null,
+      "mag": 0.04222799837589264,
+      "exh": 0.04222799837589264,
       "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "shooter": true,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": true
     },
     {
@@ -2041,18 +2034,18 @@
       "ticker": "ONDO-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.2215069979429245,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.22543899714946747,
       "stop": null,
-      "mag": 0.20512600243091583,
+      "mag": 0.2215069979429245,
       "exh": 0.20512600243091583,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "OP-USD",
@@ -2074,14 +2067,31 @@
     {
       "ticker": "OP-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1d-F2d",
+      "trigger": 0.06700800359249115,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.0675169974565506,
+      "exh": 0.0675169974565506,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "OP-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "1d-F2d",
+      "trigger": 0.06321299821138382,
+      "stop": 0.06295900046825409,
+      "mag": 0.06028600037097931,
+      "exh": 0.055518001317977905,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
@@ -2108,14 +2118,31 @@
     {
       "ticker": "PENDLE-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1d-F2d",
+      "trigger": 1.001567006111145,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 1.0025960206985474,
+      "exh": 1.0025960206985474,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "PENDLE-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "1d-F2d",
+      "trigger": 0.9264090061187744,
+      "stop": 0.9219549894332886,
+      "mag": 0.913241982460022,
+      "exh": 0.8670769929885864,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
@@ -2142,18 +2169,18 @@
     {
       "ticker": "PENGU-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "2-1-2d",
+      "trigger": 0.0034030000679194927,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.003333000000566244,
+      "exh": 0.0031210000161081553,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
-      "in_force": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -2194,14 +2221,14 @@
       "ticker": "PEPE-USD",
       "tf": "D",
       "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1u",
+      "signal_type": "double_inside_bar",
+      "pattern_tag": "double_inside_bar",
+      "combo": "2-1-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
       "exh": null,
-      "hammer": false,
+      "hammer": true,
       "shooter": false,
       "ftfc": false,
       "in_force": false,
@@ -2227,19 +2254,36 @@
     {
       "ticker": "POL-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.058494001626968384,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 0.06314799934625626,
       "stop": null,
-      "mag": 0.05575200170278549,
+      "mag": 0.0630979984998703,
+      "exh": 0.07694999873638153,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "POL-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 0.060155000537633896,
+      "stop": 0.059838999062776566,
+      "mag": 0.058494001626968384,
       "exh": 0.05575200170278549,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "PUMP-USD",
@@ -2264,7 +2308,7 @@
       "direction": "neutral",
       "signal_type": "outside_then_inside",
       "pattern_tag": "3_1",
-      "combo": "3-1d",
+      "combo": "3-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -2278,19 +2322,19 @@
     {
       "ticker": "PUMP-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.002177000045776367,
+      "direction": "bullish",
+      "signal_type": "outside_bar",
+      "pattern_tag": "outside_bar",
+      "combo": "F2u-3u",
+      "trigger": 0.0024250000715255737,
       "stop": null,
-      "mag": 0.002053000032901764,
-      "exh": 0.002053000032901764,
+      "mag": 0.0023880000226199627,
+      "exh": 0.0029990000184625387,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "PYTH-USD",
@@ -2312,14 +2356,14 @@
     {
       "ticker": "PYTH-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "outside_bar",
+      "pattern_tag": "1_3",
+      "combo": "2-1-3u",
+      "trigger": 0.04252399876713753,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.04391099885106087,
+      "exh": 0.04391099885106087,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
@@ -2348,17 +2392,17 @@
       "tf": "D",
       "direction": "bearish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 110.26475524902344,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2u",
+      "trigger": 115.58910369873047,
       "stop": null,
-      "mag": 107.5549087524414,
+      "mag": 110.26475524902344,
       "exh": 107.5549087524414,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
+      "ftfc": false,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "RAY-USD",
@@ -2397,14 +2441,31 @@
     {
       "ticker": "RAY-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1d-F2d",
+      "trigger": 1.2527999877929688,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 1.2870670557022095,
+      "exh": 1.2870670557022095,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "RAY-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "inside_reversal",
+      "pattern_tag": "inside_reversal",
+      "combo": "1d-F2d",
+      "trigger": 1.1804510354995728,
+      "stop": 1.1801060438156128,
+      "mag": 1.0561059713363647,
+      "exh": 0.9938459992408752,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
@@ -2435,9 +2496,9 @@
       "signal_type": "failing_2",
       "pattern_tag": "double_failed_2",
       "combo": "F2u-F2u",
-      "trigger": 0.9936699867248535,
+      "trigger": 1.0482929944992065,
       "stop": null,
-      "mag": 0.9602519869804382,
+      "mag": 0.9936699867248535,
       "exh": 0.9602519869804382,
       "hammer": false,
       "shooter": false,
@@ -2447,11 +2508,28 @@
     },
     {
       "ticker": "SEI-USD",
+      "tf": "M",
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2d-F2d",
+      "trigger": 0.0510919988155365,
+      "stop": null,
+      "mag": 0.07570900022983551,
+      "exh": 0.08609499782323837,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "SEI-USD",
       "tf": "W",
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "3-2d-1d",
+      "combo": "3-2d-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -2465,14 +2543,31 @@
     {
       "ticker": "SEI-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "2u-1d",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1d-F2u",
+      "trigger": 0.030269000679254532,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.029424000531435013,
+      "exh": 0.02672700025141239,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "SEI-USD",
+      "tf": "D",
+      "direction": "bullish",
+      "signal_type": "inside_continuation",
+      "pattern_tag": "inside_continuation",
+      "combo": "1d-F2u",
+      "trigger": 0.031557999551296234,
+      "stop": 0.03256100043654442,
+      "mag": 0.03243099898099899,
+      "exh": 0.03243099898099899,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
@@ -2553,7 +2648,7 @@
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "F2u-1u",
+      "combo": "F2u-1d",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -2568,18 +2663,18 @@
       "ticker": "SKY-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.04302699863910675,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.044342998415231705,
       "stop": null,
-      "mag": 0.039753999561071396,
+      "mag": 0.04302699863910675,
       "exh": 0.03774299845099449,
       "hammer": false,
-      "shooter": false,
-      "ftfc": false,
+      "shooter": true,
+      "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "SOL-USD",
@@ -2601,19 +2696,36 @@
     {
       "ticker": "SOL-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 56.50804138183594,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 62.866363525390625,
       "stop": null,
-      "mag": 53.32746124267578,
+      "mag": 62.8631706237793,
+      "exh": 73.93336486816406,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "SOL-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 59.12995910644531,
+      "stop": 58.636348724365234,
+      "mag": 56.50804138183594,
       "exh": 53.32746124267578,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "STRK-USD",
@@ -2650,23 +2762,6 @@
       "c1_f2": false
     },
     {
-      "ticker": "STRK-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "22_reversal",
-      "pattern_tag": "22_reversal",
-      "combo": "F2u-2d",
-      "trigger": 0.05572599917650223,
-      "stop": null,
-      "mag": 0.03178400173783302,
-      "exh": 0.024553000926971436,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": true
-    },
-    {
       "ticker": "STX-USD",
       "tf": "W",
       "direction": "neutral",
@@ -2684,6 +2779,23 @@
       "c1_f2": false
     },
     {
+      "ticker": "STX-USD",
+      "tf": "D",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2u-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": false
+    },
+    {
       "ticker": "SUI-USD",
       "tf": "W",
       "direction": "neutral",
@@ -2703,19 +2815,19 @@
     {
       "ticker": "SUI-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.5605170130729675,
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "F2u-1u",
+      "trigger": null,
       "stop": null,
-      "mag": 0.5191869735717773,
-      "exh": 0.5191869735717773,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "SUN-USD",
@@ -2732,23 +2844,6 @@
       "shooter": false,
       "ftfc": false,
       "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "SUN-USD",
-      "tf": "D",
-      "direction": "bullish",
-      "signal_type": "inside_reversal",
-      "pattern_tag": "inside_reversal",
-      "combo": "2-1-2u",
-      "trigger": 0.012815999798476696,
-      "stop": null,
-      "mag": 0.012907000258564949,
-      "exh": 0.014547999948263168,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
       "c1_f2": false
     },
     {
@@ -2764,7 +2859,7 @@
       "exh": 0.2685459852218628,
       "hammer": false,
       "shooter": false,
-      "ftfc": false,
+      "ftfc": true,
       "in_force": true,
       "c1_f2": false
     },
@@ -2806,18 +2901,18 @@
       "ticker": "TAO-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 143.83425903320312,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 152.07281494140625,
       "stop": null,
-      "mag": 134.20941162109375,
+      "mag": 143.83425903320312,
       "exh": 134.20941162109375,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "TIA-USD",
@@ -2840,18 +2935,18 @@
       "ticker": "TIA-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.23438599705696106,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.24772900342941284,
       "stop": null,
-      "mag": 0.21669499576091766,
+      "mag": 0.23438599705696106,
       "exh": 0.21669499576091766,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "TRUMP-USD",
@@ -2866,7 +2961,7 @@
       "exh": 3.527282953262329,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
+      "ftfc": false,
       "in_force": true,
       "c1_f2": false
     },
@@ -2890,19 +2985,36 @@
     {
       "ticker": "TRUMP-USD",
       "tf": "D",
-      "direction": "neutral",
-      "signal_type": "inside_bar",
-      "pattern_tag": "inside_bar",
-      "combo": "F2u-1u",
-      "trigger": null,
+      "direction": "bearish",
+      "signal_type": "failing_2",
+      "pattern_tag": "1_failed_2",
+      "combo": "1u-F2u",
+      "trigger": 0.7205309867858887,
       "stop": null,
-      "mag": null,
-      "exh": null,
+      "mag": 0.7164880037307739,
+      "exh": 0.6593660116195679,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": false
+    },
+    {
+      "ticker": "TRUMP-USD",
+      "tf": "D",
+      "direction": "bullish",
+      "signal_type": "inside_continuation",
+      "pattern_tag": "inside_continuation",
+      "combo": "1u-F2u",
+      "trigger": 0.7751200199127197,
+      "stop": 0.7770450115203857,
+      "mag": 0.7789930105209351,
+      "exh": 0.7789930105209351,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
       "in_force": false,
-      "c1_f2": true
+      "c1_f2": false
     },
     {
       "ticker": "TRX-USD",
@@ -2922,23 +3034,6 @@
       "c1_f2": false
     },
     {
-      "ticker": "TRX-USD",
-      "tf": "D",
-      "direction": "bullish",
-      "signal_type": "inside_reversal",
-      "pattern_tag": "inside_reversal",
-      "combo": "2-1-2u",
-      "trigger": 0.26397401094436646,
-      "stop": null,
-      "mag": 0.26588699221611023,
-      "exh": 0.2942799925804138,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
       "ticker": "UNI-USD",
       "tf": "W",
       "direction": "neutral",
@@ -2959,18 +3054,18 @@
       "ticker": "UNI-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 3.7446279525756836,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 3.887160062789917,
       "stop": null,
-      "mag": 3.508291006088257,
+      "mag": 3.7446279525756836,
       "exh": 3.5029170513153076,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
       "in_force": true,
-      "c1_f2": false
+      "c1_f2": true
     },
     {
       "ticker": "VIRTUAL-USD",
@@ -2993,15 +3088,15 @@
       "ticker": "VIRTUAL-USD",
       "tf": "D",
       "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "double_failed_2",
-      "combo": "F2u-F2u",
-      "trigger": 0.2560890018939972,
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-2d",
+      "trigger": 0.26258599758148193,
       "stop": null,
-      "mag": 0.24081000685691833,
+      "mag": 0.2560890018939972,
       "exh": 0.24081000685691833,
       "hammer": false,
-      "shooter": false,
+      "shooter": true,
       "ftfc": true,
       "in_force": true,
       "c1_f2": true
@@ -3026,19 +3121,36 @@
     {
       "ticker": "WLD-USD",
       "tf": "D",
-      "direction": "bearish",
+      "direction": "bullish",
       "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.19221700727939606,
+      "pattern_tag": "double_failed_2",
+      "combo": "F2u-F2d",
+      "trigger": 0.21197499334812164,
       "stop": null,
-      "mag": 0.17611299455165863,
+      "mag": 0.21052199602127075,
+      "exh": 0.25233399868011475,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": true,
+      "c1_f2": true
+    },
+    {
+      "ticker": "WLD-USD",
+      "tf": "D",
+      "direction": "bearish",
+      "signal_type": "22_reversal",
+      "pattern_tag": "22_reversal",
+      "combo": "F2u-F2d",
+      "trigger": 0.2019210010766983,
+      "stop": 0.20144400000572205,
+      "mag": 0.19221700727939606,
       "exh": 0.17611299455165863,
       "hammer": false,
       "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "WLFI-USD",
@@ -3046,7 +3158,7 @@
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
+      "combo": "2d-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -3063,15 +3175,32 @@
       "direction": "neutral",
       "signal_type": "double_inside_bar",
       "pattern_tag": "double_inside_bar",
-      "combo": "2-1-1d",
+      "combo": "2-1-1-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
       "exh": null,
       "hammer": false,
-      "shooter": true,
+      "shooter": false,
       "ftfc": false,
       "in_force": false,
+      "c1_f2": false
+    },
+    {
+      "ticker": "XDC-USD",
+      "tf": "M",
+      "direction": "bullish",
+      "signal_type": "failing_2",
+      "pattern_tag": "failed_2",
+      "combo": "2d-F2d",
+      "trigger": 0.03223000094294548,
+      "stop": null,
+      "mag": 0.03607200086116791,
+      "exh": 0.037432000041007996,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": true,
+      "in_force": true,
       "c1_f2": false
     },
     {
@@ -3080,7 +3209,7 @@
       "direction": "neutral",
       "signal_type": "outside_then_inside",
       "pattern_tag": "3_1",
-      "combo": "3-1d",
+      "combo": "3-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -3094,19 +3223,19 @@
     {
       "ticker": "XDC-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2u-F2u",
-      "trigger": 0.02375500090420246,
+      "direction": "bullish",
+      "signal_type": "outside_bar",
+      "pattern_tag": "outside_bar",
+      "combo": "F2u-3u",
+      "trigger": 0.025374000892043114,
       "stop": null,
-      "mag": 0.02238900028169155,
-      "exh": 0.02238900028169155,
+      "mag": 0.025185000151395798,
+      "exh": 0.027511000633239746,
       "hammer": false,
       "shooter": false,
       "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "XLM-USD",
@@ -3137,6 +3266,23 @@
       "mag": null,
       "exh": null,
       "hammer": true,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": false
+    },
+    {
+      "ticker": "XLM-USD",
+      "tf": "D",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2u-1d",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
+      "hammer": false,
       "shooter": false,
       "ftfc": false,
       "in_force": false,
@@ -3179,19 +3325,19 @@
     {
       "ticker": "XPL-USD",
       "tf": "D",
-      "direction": "bullish",
-      "signal_type": "failing_2",
-      "pattern_tag": "failed_2",
-      "combo": "2d-F2d",
-      "trigger": 0.027056999504566193,
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "F2d-1d",
+      "trigger": null,
       "stop": null,
-      "mag": 0.030014000833034515,
-      "exh": 0.04902699962258339,
+      "mag": null,
+      "exh": null,
       "hammer": false,
       "shooter": false,
       "ftfc": false,
-      "in_force": true,
-      "c1_f2": false
+      "in_force": false,
+      "c1_f2": true
     },
     {
       "ticker": "XRP-USD",
@@ -3200,6 +3346,23 @@
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
       "combo": "2d-1u",
+      "trigger": null,
+      "stop": null,
+      "mag": null,
+      "exh": null,
+      "hammer": false,
+      "shooter": false,
+      "ftfc": false,
+      "in_force": false,
+      "c1_f2": false
+    },
+    {
+      "ticker": "XRP-USD",
+      "tf": "D",
+      "direction": "neutral",
+      "signal_type": "inside_bar",
+      "pattern_tag": "inside_bar",
+      "combo": "2u-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -3247,27 +3410,10 @@
     {
       "ticker": "ZEC-USD",
       "tf": "D",
-      "direction": "bearish",
-      "signal_type": "inside_continuation",
-      "pattern_tag": "inside_continuation",
-      "combo": "2-1-2d",
-      "trigger": 793.4301147460938,
-      "stop": null,
-      "mag": 748.70263671875,
-      "exh": 748.70263671875,
-      "hammer": false,
-      "shooter": false,
-      "ftfc": true,
-      "in_force": true,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ZRO-USD",
-      "tf": "W",
       "direction": "neutral",
       "signal_type": "inside_bar",
       "pattern_tag": "inside_bar",
-      "combo": "2d-1d",
+      "combo": "2d-1u",
       "trigger": null,
       "stop": null,
       "mag": null,
@@ -3276,23 +3422,6 @@
       "shooter": false,
       "ftfc": false,
       "in_force": false,
-      "c1_f2": false
-    },
-    {
-      "ticker": "ZRO-USD",
-      "tf": "D",
-      "direction": "bearish",
-      "signal_type": "inside_continuation",
-      "pattern_tag": "inside_continuation",
-      "combo": "2-1-1-2d",
-      "trigger": 0.6712160110473633,
-      "stop": null,
-      "mag": 0.6601970195770264,
-      "exh": 0.6503570079803467,
-      "hammer": false,
-      "shooter": true,
-      "ftfc": true,
-      "in_force": true,
       "c1_f2": false
     }
   ],
@@ -3306,18 +3435,18 @@
       ],
       "patterns": {
         "W": "2-1",
-        "D": "2-1"
+        "D": "1-1"
       }
     },
     {
-      "ticker": "ARB-USD",
+      "ticker": "ASTER-USD",
       "count": 2,
       "tfs": [
         "W",
         "D"
       ],
       "patterns": {
-        "W": "3-1",
+        "W": "2-1",
         "D": "2-1"
       }
     },
@@ -3336,31 +3465,7 @@
       }
     },
     {
-      "ticker": "BSV-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "DOT-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "ENA-USD",
+      "ticker": "BTC-USD",
       "count": 2,
       "tfs": [
         "W",
@@ -3380,19 +3485,7 @@
       ],
       "patterns": {
         "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "HBAR-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
+        "D": "1-1"
       }
     },
     {
@@ -3410,51 +3503,29 @@
       }
     },
     {
-      "ticker": "ICP-USD",
+      "ticker": "HYPE-USD",
       "count": 2,
       "tfs": [
         "W",
         "D"
       ],
       "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "INJ-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "JTO-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
+        "W": "3-1",
+        "D": "3-1"
       }
     },
     {
       "ticker": "LUNC-USD",
-      "count": 2,
+      "count": 3,
       "tfs": [
         "M",
-        "W"
+        "W",
+        "D"
       ],
       "patterns": {
         "M": "2-1",
-        "W": "2-1"
+        "W": "2-1",
+        "D": "2-1"
       }
     },
     {
@@ -3470,42 +3541,6 @@
       }
     },
     {
-      "ticker": "OP-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "PENDLE-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "PENGU-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
       "ticker": "PEPE-USD",
       "count": 3,
       "tfs": [
@@ -3516,43 +3551,7 @@
       "patterns": {
         "M": "2-1",
         "W": "1-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "PYTH-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "RAY-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
-      }
-    },
-    {
-      "ticker": "SEI-USD",
-      "count": 2,
-      "tfs": [
-        "W",
-        "D"
-      ],
-      "patterns": {
-        "W": "2-1",
-        "D": "2-1"
+        "D": "1-1"
       }
     },
     {
@@ -3582,7 +3581,7 @@
       }
     },
     {
-      "ticker": "TRUMP-USD",
+      "ticker": "STX-USD",
       "count": 2,
       "tfs": [
         "W",
@@ -3590,6 +3589,18 @@
       ],
       "patterns": {
         "W": "3-1",
+        "D": "2-1"
+      }
+    },
+    {
+      "ticker": "SUI-USD",
+      "count": 2,
+      "tfs": [
+        "W",
+        "D"
+      ],
+      "patterns": {
+        "W": "2-1",
         "D": "2-1"
       }
     },
@@ -3606,190 +3617,54 @@
       }
     },
     {
-      "ticker": "ZEC-USD",
+      "ticker": "XLM-USD",
       "count": 2,
       "tfs": [
+        "W",
+        "D"
+      ],
+      "patterns": {
+        "W": "2-1",
+        "D": "2-1"
+      }
+    },
+    {
+      "ticker": "XRP-USD",
+      "count": 2,
+      "tfs": [
+        "W",
+        "D"
+      ],
+      "patterns": {
+        "W": "2-1",
+        "D": "2-1"
+      }
+    },
+    {
+      "ticker": "ZEC-USD",
+      "count": 3,
+      "tfs": [
         "M",
-        "W"
+        "W",
+        "D"
       ],
       "patterns": {
         "M": "2-1",
-        "W": "2-1"
+        "W": "2-1",
+        "D": "2-1"
       }
     }
   ],
   "market_breadth": {
-    "above_open": 32,
-    "below_open": 52,
+    "above_open": 38,
+    "below_open": 46,
     "total": 84,
-    "pct_above": 38.1,
+    "pct_above": 45.2,
     "vix": null
   },
   "panels": {
     "AAVE-USD": {
       "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 85.0571,
-      "chg": -0.29
-    },
-    "ADA-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "3-2d-2d",
-        "W": "2d-1u",
-        "D": "2u-F2u"
-      },
-      "lc": 0.129323,
-      "chg": 0.23
-    },
-    "AERO-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "3D",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-3d"
-      },
-      "lc": 0.310379,
-      "chg": -4.99
-    },
-    "ALGO-USD": {
-      "M": "2U",
-      "W": "1",
-      "D": "2D",
-      "ft": "",
-      "fd": {
-        "M": "u",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2u",
-        "W": "2u-1d",
-        "D": "F2u-2d"
-      },
-      "lc": 0.110951,
-      "chg": -10.09
-    },
-    "APT-USD": {
-      "M": "F2D",
-      "W": "1",
-      "D": "1",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-F2d",
-        "W": "F2d-1d",
-        "D": "2u-1d"
-      },
-      "lc": 0.354539,
-      "chg": -2.72
-    },
-    "ARB-USD": {
-      "M": "F2D",
-      "W": "1",
-      "D": "1",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-F2d",
-        "W": "3-1d",
-        "D": "2u-1d"
-      },
-      "lc": 0.105729,
-      "chg": -3.79
-    },
-    "ASTER-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2D",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2d"
-      },
-      "lc": 0.389406,
-      "chg": -1.32
-    },
-    "ATOM-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 1.03591,
-      "chg": -0.83
-    },
-    "AVAX-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 5.58089,
-      "chg": -1.67
-    },
-    "BCH-USD": {
-      "M": "F2D",
       "W": "1",
       "D": "2U",
       "ft": "",
@@ -3799,17 +3674,125 @@
         "D": "u"
       },
       "cb": {
-        "M": "2d-F2d",
+        "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-2u"
+        "D": "F2u-2u"
       },
-      "lc": 185.874,
-      "chg": 2.94
+      "lc": 88.5681,
+      "chg": 4.13
     },
-    "BNB-USD": {
+    "ADA-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "3-2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.127564,
+      "chg": -1.36
+    },
+    "AERO-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2D",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "3d-F2d"
+      },
+      "lc": 0.312692,
+      "chg": 0.75
+    },
+    "ALGO-USD": {
+      "M": "F2U",
+      "W": "1",
+      "D": "2D",
+      "ft": "",
+      "fd": {
+        "M": "u",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-F2u",
+        "W": "2u-1d",
+        "D": "2d-2d"
+      },
+      "lc": 0.097217,
+      "chg": -12.38
+    },
+    "APT-USD": {
+      "M": "F2D",
+      "W": "1",
+      "D": "1",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-F2d",
+        "W": "F2d-1d",
+        "D": "2-1-1u"
+      },
+      "lc": 0.355254,
+      "chg": 0.2
+    },
+    "ARB-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "3-1d",
+        "D": "2-1-2d"
+      },
+      "lc": 0.103572,
+      "chg": -2.04
+    },
+    "ASTER-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "1",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2d-1u"
+      },
+      "lc": 0.390109,
+      "chg": 0.18
+    },
+    "ATOM-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -3819,10 +3802,64 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 1.01041,
+      "chg": -2.46
+    },
+    "AVAX-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2D",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1u",
+        "D": "F2u-F2d"
+      },
+      "lc": 5.68186,
+      "chg": 1.81
+    },
+    "BCH-USD": {
+      "M": "F2D",
+      "W": "1",
+      "D": "F2U",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-F2d",
+        "W": "2d-1u",
         "D": "2u-F2u"
       },
-      "lc": 450.575,
-      "chg": -1.77
+      "lc": 187.227,
+      "chg": 0.73
+    },
+    "BNB-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 446.019,
+      "chg": -1.01
     },
     "BONK-USD": {
       "M": "1",
@@ -3844,44 +3881,44 @@
     },
     "BSV-USD": {
       "M": "F2D",
-      "W": "1",
-      "D": "1",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-F2d",
-        "W": "F2d-1d",
-        "D": "2u-1d"
-      },
-      "lc": 13.748,
-      "chg": -0.37
-    },
-    "BTC-USD": {
-      "M": "2D",
-      "W": "1",
+      "W": "2U",
       "D": "2U",
-      "ft": "",
+      "ft": "u",
       "fd": {
-        "M": "d",
+        "M": "u",
         "W": "u",
         "D": "u"
       },
       "cb": {
+        "M": "2d-F2d",
+        "W": "F2d-2u",
+        "D": "2-1-2u"
+      },
+      "lc": 15.6204,
+      "chg": 13.62
+    },
+    "BTC-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "1",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "d"
+      },
+      "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-2u"
+        "D": "2u-1d"
       },
-      "lc": 47403.4,
-      "chg": 2.14
+      "lc": 47297.5,
+      "chg": -0.22
     },
     "CAKE-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "F2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -3891,15 +3928,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2d"
       },
-      "lc": 1.32215,
-      "chg": -3.6
+      "lc": 1.319,
+      "chg": -0.24
     },
     "CC-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -3909,33 +3946,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "F2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.070073,
-      "chg": -3.86
+      "lc": 0.067772,
+      "chg": -3.28
     },
     "CRV-USD": {
       "M": "2D",
       "W": "1",
       "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "1d-F2u"
-      },
-      "lc": 0.128077,
-      "chg": -0.12
-    },
-    "DASH-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
       "ft": "",
       "fd": {
         "M": "d",
@@ -3945,138 +3964,12 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-F2u"
-      },
-      "lc": 29.7041,
-      "chg": 1.25
-    },
-    "DOGE-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "3-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 0.048632,
-      "chg": -0.86
-    },
-    "DOT-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "1",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1u",
-        "D": "2u-1u"
-      },
-      "lc": 0.528081,
-      "chg": 1.04
-    },
-    "ENA-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "1",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "F2d-1d",
-        "D": "2u-1d"
-      },
-      "lc": 0.08831,
-      "chg": -3.86
-    },
-    "ENS-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 2.82008,
-      "chg": -0.97
-    },
-    "ETC-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1u",
-        "D": "2u-2u"
-      },
-      "lc": 4.74039,
-      "chg": 2.26
-    },
-    "ETH-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1u",
-        "D": "2u-F2u"
-      },
-      "lc": 1442.1,
-      "chg": 0.76
-    },
-    "ETHFI-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "3-2d-1d",
         "D": "F2u-F2u"
       },
-      "lc": 0.365037,
-      "chg": -4.55
+      "lc": 0.12887,
+      "chg": 0.62
     },
-    "FET-USD": {
+    "DASH-USD": {
       "M": "2D",
       "W": "1",
       "D": "2D",
@@ -4089,15 +3982,105 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "F2-1-2d"
+        "D": "F2u-2d"
       },
-      "lc": 0.091073,
-      "chg": -3.25
+      "lc": 28.846,
+      "chg": -2.89
     },
-    "FIL-USD": {
+    "DOGE-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "3-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.04853,
+      "chg": -0.21
+    },
+    "DOT-USD": {
       "M": "2D",
       "W": "1",
       "D": "F2U",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1u",
+        "D": "1u-F2u"
+      },
+      "lc": 0.525097,
+      "chg": -0.57
+    },
+    "ENA-USD": {
+      "M": "F2D",
+      "W": "F2U",
+      "D": "3U",
+      "ft": "u",
+      "fd": {
+        "M": "u",
+        "W": "u",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-F2d",
+        "W": "F2d-F2u",
+        "D": "2-1-3u"
+      },
+      "lc": 0.109597,
+      "chg": 24.1
+    },
+    "ENS-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2D",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-F2d"
+      },
+      "lc": 2.83563,
+      "chg": 0.55
+    },
+    "ETC-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2U",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1u",
+        "D": "2u-F2u"
+      },
+      "lc": 4.65878,
+      "chg": -1.72
+    },
+    "ETH-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4107,10 +4090,64 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2d"
       },
-      "lc": 0.403044,
-      "chg": -2.84
+      "lc": 1428.83,
+      "chg": -0.92
+    },
+    "ETHFI-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "3-2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.362767,
+      "chg": -0.62
+    },
+    "FET-USD": {
+      "M": "2D",
+      "W": "2D",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-2d",
+        "D": "2d-2d"
+      },
+      "lc": 0.088174,
+      "chg": -3.18
+    },
+    "FIL-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.392236,
+      "chg": -2.68
     },
     "FLOKI-USD": {
       "M": "2D",
@@ -4125,33 +4162,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "2-1-1u"
       },
       "lc": 1.4e-05,
-      "chg": -6.67
+      "chg": 0.0
     },
     "GRT-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1u",
-        "D": "2u-F2u"
-      },
-      "lc": 0.014898,
-      "chg": 1.13
-    },
-    "HBAR-USD": {
-      "M": "F2D",
-      "W": "1",
-      "D": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4159,12 +4178,30 @@
         "D": "d"
       },
       "cb": {
-        "M": "2d-F2d",
-        "W": "F2d-1d",
-        "D": "F2u-1d"
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
       },
-      "lc": 0.04906,
-      "chg": -1.78
+      "lc": 0.014538,
+      "chg": -2.42
+    },
+    "HBAR-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "F2d-1d",
+        "D": "F2-1-2d"
+      },
+      "lc": 0.04758,
+      "chg": -3.02
     },
     "HTX-USD": {
       "M": "1",
@@ -4187,25 +4224,25 @@
     "HYPE-USD": {
       "M": "F2D",
       "W": "1",
-      "D": "3D",
-      "ft": "d",
+      "D": "1",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-F2d",
         "W": "3-1d",
-        "D": "2u-3d"
+        "D": "3-1u"
       },
-      "lc": 57.8093,
-      "chg": -7.64
+      "lc": 59.2837,
+      "chg": 2.55
     },
     "ICP-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4215,10 +4252,10 @@
       "cb": {
         "M": "3-2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "2-1-2d"
       },
-      "lc": 1.63141,
-      "chg": -0.13
+      "lc": 1.56622,
+      "chg": -4.0
     },
     "IMX-USD": {
       "M": "2D",
@@ -4233,15 +4270,15 @@
       "cb": {
         "M": "3-2d-2d",
         "W": "3-1d",
-        "D": "2u-2d"
+        "D": "2d-2d"
       },
-      "lc": 0.074015,
-      "chg": -3.74
+      "lc": 0.072986,
+      "chg": -1.39
     },
     "INJ-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4251,15 +4288,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "2-1-2d"
       },
-      "lc": 5.29717,
-      "chg": -0.55
+      "lc": 5.07447,
+      "chg": -4.2
     },
     "JST-USD": {
       "M": "F2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2U",
       "ft": "",
       "fd": {
         "M": "d",
@@ -4269,15 +4306,15 @@
       "cb": {
         "M": "2u-F2d",
         "W": "3-1u",
-        "D": "2u-F2u"
+        "D": "F2u-2u"
       },
-      "lc": 0.144401,
-      "chg": 0.16
+      "lc": 0.147141,
+      "chg": 1.9
     },
     "JTO-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4287,15 +4324,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "F2u-1d"
+        "D": "F2-1-2d"
       },
-      "lc": 0.159722,
-      "chg": -1.59
+      "lc": 0.154914,
+      "chg": -3.01
     },
     "KAS-USD": {
       "M": "F2D",
       "W": "F2U",
-      "D": "2U",
+      "D": "F2U",
       "ft": "u",
       "fd": {
         "M": "u",
@@ -4305,15 +4342,15 @@
       "cb": {
         "M": "2d-F2d",
         "W": "F2d-F2u",
-        "D": "2u-2u"
+        "D": "2u-F2u"
       },
-      "lc": 0.026542,
-      "chg": 2.47
+      "lc": 0.026722,
+      "chg": 0.68
     },
     "LDO-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4323,15 +4360,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.198124,
-      "chg": -0.84
+      "lc": 0.192143,
+      "chg": -3.02
     },
     "LINK-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4341,14 +4378,14 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "F2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 7.42496,
-      "chg": -1.7
+      "lc": 7.26886,
+      "chg": -2.1
     },
     "LIT-USD": {
       "M": "2D",
-      "W": "F2D",
+      "W": "2D",
       "D": "2D",
       "ft": "d",
       "fd": {
@@ -4358,52 +4395,52 @@
       },
       "cb": {
         "M": "F2d-2d",
-        "W": "3d-F2d",
-        "D": "F2u-2d"
+        "W": "3-2d",
+        "D": "2d-2d"
       },
-      "lc": 1.88487,
-      "chg": -8.74
+      "lc": 1.85684,
+      "chg": -1.49
     },
     "LTC-USD": {
       "M": "2D",
       "W": "1",
-      "D": "2U",
+      "D": "F2U",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-2u"
+        "D": "2u-F2u"
       },
-      "lc": 35.0805,
-      "chg": 1.24
+      "lc": 34.948,
+      "chg": -0.38
     },
     "LUNC-USD": {
       "M": "1",
       "W": "1",
-      "D": "F2U",
-      "ft": "",
+      "D": "1",
+      "ft": "d",
       "fd": {
         "M": "d",
-        "W": "u",
-        "D": "u"
+        "W": "d",
+        "D": "d"
       },
       "cb": {
         "M": "F2d-1d",
         "W": "2d-1u",
-        "D": "2u-F2u"
+        "D": "F2u-1d"
       },
-      "lc": 3.9e-05,
-      "chg": 2.63
+      "lc": 3.8e-05,
+      "chg": -2.56
     },
     "MNT-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4413,69 +4450,69 @@
       "cb": {
         "M": "2d-2d",
         "W": "3-2d-1d",
-        "D": "1u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.263501,
-      "chg": -4.6
+      "lc": 0.252331,
+      "chg": -4.24
     },
     "MON-USD": {
       "M": "2D",
       "W": "1",
-      "D": "3U",
+      "D": "F2U",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "3-2d-2d",
         "W": "2d-1u",
-        "D": "2-1-1-3u"
+        "D": "3u-F2u"
       },
-      "lc": 0.007769,
-      "chg": 4.55
+      "lc": 0.007566,
+      "chg": -2.61
     },
     "MORPHO-USD": {
       "M": "2D",
       "W": "F2D",
-      "D": "3U",
+      "D": "F2U",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-F2d",
-        "D": "2d-3u"
+        "D": "3u-F2u"
       },
-      "lc": 1.28399,
-      "chg": 4.25
+      "lc": 1.24965,
+      "chg": -2.67
     },
     "NEAR-USD": {
       "M": "F2D",
       "W": "1",
-      "D": "F2D",
+      "D": "F2U",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-F2d",
         "W": "3-1u",
-        "D": "F2u-F2d"
+        "D": "F2d-F2u"
       },
-      "lc": 2.93691,
-      "chg": 1.66
+      "lc": 2.93451,
+      "chg": -0.08
     },
     "NIGHT-USD": {
       "M": "1",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4485,10 +4522,10 @@
       "cb": {
         "M": "F2u-1d",
         "W": "2d-1d",
-        "D": "F2d-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.044896,
-      "chg": -1.06
+      "lc": 0.044441,
+      "chg": -1.01
     },
     "OKB-USD": {
       "M": "F2D",
@@ -4503,15 +4540,15 @@
       "cb": {
         "M": "2d-F2d",
         "W": "3-1u",
-        "D": "F2u-2u"
+        "D": "2u-2u"
       },
-      "lc": 75.5764,
-      "chg": 2.76
+      "lc": 78.8613,
+      "chg": 4.35
     },
     "ONDO-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4521,51 +4558,51 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.225801,
-      "chg": -2.1
+      "lc": 0.224674,
+      "chg": -0.5
     },
     "OP-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
-      "ft": "d",
+      "D": "F2D",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "F2d-1d",
-        "D": "2u-1d"
+        "D": "1d-F2d"
       },
-      "lc": 0.063215,
-      "chg": -3.83
+      "lc": 0.063809,
+      "chg": 0.94
     },
     "PENDLE-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
-      "ft": "d",
+      "D": "F2D",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "1d-F2d"
       },
-      "lc": 0.929433,
-      "chg": -6.11
+      "lc": 0.954757,
+      "chg": 2.72
     },
     "PENGU-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4575,10 +4612,10 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "2-1-2d"
       },
-      "lc": 0.003405,
-      "chg": -2.6
+      "lc": 0.003373,
+      "chg": -0.94
     },
     "PEPE-USD": {
       "M": "1",
@@ -4593,7 +4630,7 @@
       "cb": {
         "M": "2d-1u",
         "W": "2-1-1-1u",
-        "D": "2u-1u"
+        "D": "2-1-1u"
       },
       "lc": 4e-06,
       "chg": 0.0
@@ -4601,92 +4638,92 @@
     "POL-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
-      "ft": "d",
+      "D": "F2D",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2d"
       },
-      "lc": 0.060752,
-      "chg": -2.12
+      "lc": 0.060784,
+      "chg": 0.05
     },
     "PUMP-USD": {
       "M": "F2D",
       "W": "1",
-      "D": "F2U",
-      "ft": "d",
+      "D": "3U",
+      "ft": "",
       "fd": {
         "M": "d",
-        "W": "d",
-        "D": "d"
+        "W": "u",
+        "D": "u"
       },
       "cb": {
         "M": "2d-F2d",
-        "W": "3-1d",
-        "D": "2u-F2u"
+        "W": "3-1u",
+        "D": "F2u-3u"
       },
-      "lc": 0.002328,
-      "chg": -1.56
+      "lc": 0.002372,
+      "chg": 1.89
     },
     "PYTH-USD": {
       "M": "2D",
       "W": "1",
-      "D": "1",
-      "ft": "d",
+      "D": "3U",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-1d"
+        "D": "2-1-3u"
       },
-      "lc": 0.040766,
-      "chg": -3.38
+      "lc": 0.040816,
+      "chg": 0.12
     },
     "QNT-USD": {
       "M": "2D",
       "W": "1",
       "D": "F2U",
-      "ft": "d",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2u"
       },
-      "lc": 118.363,
-      "chg": -1.5
+      "lc": 118.93,
+      "chg": 0.48
     },
     "RAY-USD": {
       "M": "F2D",
       "W": "1",
-      "D": "1",
-      "ft": "d",
+      "D": "F2D",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-F2d",
         "W": "F2d-1d",
-        "D": "2u-1d"
+        "D": "1d-F2d"
       },
-      "lc": 1.1895,
-      "chg": -3.49
+      "lc": 1.19246,
+      "chg": 0.25
     },
     "RENDER-USD": {
       "M": "2D",
@@ -4696,33 +4733,33 @@
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
         "D": "F2u-F2u"
       },
-      "lc": 1.07759,
-      "chg": 1.87
+      "lc": 1.0732,
+      "chg": -0.41
     },
     "SEI-USD": {
-      "M": "2D",
+      "M": "F2D",
       "W": "1",
-      "D": "1",
-      "ft": "d",
+      "D": "F2U",
+      "ft": "",
       "fd": {
         "M": "d",
-        "W": "d",
-        "D": "d"
+        "W": "u",
+        "D": "u"
       },
       "cb": {
-        "M": "2d-2d",
-        "W": "3-2d-1d",
-        "D": "2u-1d"
+        "M": "2d-F2d",
+        "W": "3-2d-1u",
+        "D": "1d-F2u"
       },
-      "lc": 0.03091,
-      "chg": -0.54
+      "lc": 0.031295,
+      "chg": 1.25
     },
     "SHIB-USD": {
       "M": "1",
@@ -4745,25 +4782,7 @@
     "SKY-USD": {
       "M": "1",
       "W": "1",
-      "D": "F2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-1d",
-        "W": "F2u-1u",
-        "D": "2u-F2u"
-      },
-      "lc": 0.044882,
-      "chg": 0.63
-    },
-    "SOL-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4771,12 +4790,30 @@
         "D": "d"
       },
       "cb": {
+        "M": "2d-1d",
+        "W": "F2u-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.043964,
+      "chg": -2.05
+    },
+    "SOL-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "F2D",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "u"
+      },
+      "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2d"
       },
-      "lc": 59.2481,
-      "chg": -3.27
+      "lc": 59.6503,
+      "chg": 0.68
     },
     "STRK-USD": {
       "M": "3U",
@@ -4791,33 +4828,33 @@
       "cb": {
         "M": "2d-3u",
         "W": "3-1d",
-        "D": "F2u-2d"
+        "D": "2d-2d"
       },
-      "lc": 0.053407,
-      "chg": -8.08
+      "lc": 0.048888,
+      "chg": -8.46
     },
     "STX-USD": {
       "M": "2D",
       "W": "1",
-      "D": "2U",
+      "D": "1",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-2d",
         "W": "3-1u",
-        "D": "2u-2u"
+        "D": "2u-1d"
       },
-      "lc": 0.213095,
-      "chg": 3.61
+      "lc": 0.21264,
+      "chg": -0.21
     },
     "SUI-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "1",
       "ft": "",
       "fd": {
         "M": "d",
@@ -4827,10 +4864,10 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-F2u"
+        "D": "F2u-1u"
       },
-      "lc": 0.589435,
-      "chg": 0.33
+      "lc": 0.590885,
+      "chg": 0.25
     },
     "SUN-USD": {
       "M": "2D",
@@ -4845,69 +4882,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2-1-2u"
+        "D": "2u-2u"
       },
-      "lc": 0.012846,
-      "chg": 0.27
+      "lc": 0.012933,
+      "chg": 0.68
     },
     "SYRUP-USD": {
       "M": "F2D",
       "W": "1",
       "D": "2U",
-      "ft": "",
-      "fd": {
-        "M": "d",
-        "W": "u",
-        "D": "u"
-      },
-      "cb": {
-        "M": "2d-F2d",
-        "W": "2d-1u",
-        "D": "2u-2u"
-      },
-      "lc": 0.068069,
-      "chg": 7.81
-    },
-    "TAO-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 152.797,
-      "chg": -1.7
-    },
-    "TIA-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 0.249472,
-      "chg": -2.86
-    },
-    "TRUMP-USD": {
-      "M": "F2D",
-      "W": "1",
-      "D": "1",
       "ft": "u",
       "fd": {
         "M": "u",
@@ -4916,11 +4899,65 @@
       },
       "cb": {
         "M": "2d-F2d",
-        "W": "3-1u",
-        "D": "F2u-1u"
+        "W": "2d-1u",
+        "D": "2u-2u"
       },
-      "lc": 0.750496,
-      "chg": 1.92
+      "lc": 0.074792,
+      "chg": 9.88
+    },
+    "TAO-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 149.559,
+      "chg": -2.12
+    },
+    "TIA-USD": {
+      "M": "2D",
+      "W": "1",
+      "D": "2D",
+      "ft": "d",
+      "fd": {
+        "M": "d",
+        "W": "d",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-2d",
+        "W": "2d-1d",
+        "D": "F2u-2d"
+      },
+      "lc": 0.246252,
+      "chg": -1.29
+    },
+    "TRUMP-USD": {
+      "M": "F2D",
+      "W": "1",
+      "D": "F2U",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "d"
+      },
+      "cb": {
+        "M": "2d-F2d",
+        "W": "3-1u",
+        "D": "1u-F2u"
+      },
+      "lc": 0.738919,
+      "chg": -1.54
     },
     "TRX-USD": {
       "M": "2D",
@@ -4935,15 +4972,15 @@
       "cb": {
         "M": "3-2d-2d",
         "W": "2d-1u",
-        "D": "2-1-2u"
+        "D": "2u-2u"
       },
-      "lc": 0.265833,
-      "chg": 0.72
+      "lc": 0.269131,
+      "chg": 1.24
     },
     "UNI-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4953,15 +4990,15 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 3.91126,
-      "chg": -2.44
+      "lc": 3.85521,
+      "chg": -1.43
     },
     "VIRTUAL-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
+      "D": "2D",
       "ft": "d",
       "fd": {
         "M": "d",
@@ -4971,69 +5008,33 @@
       "cb": {
         "M": "3-2d-2d",
         "W": "2d-1d",
-        "D": "F2u-F2u"
+        "D": "F2u-2d"
       },
-      "lc": 0.265088,
-      "chg": -1.1
+      "lc": 0.262402,
+      "chg": -1.01
     },
     "WLD-USD": {
       "M": "2D",
       "W": "1",
-      "D": "F2U",
-      "ft": "d",
+      "D": "F2D",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-1d",
-        "D": "2u-F2u"
+        "D": "F2u-F2d"
       },
-      "lc": 0.202015,
-      "chg": -1.74
+      "lc": 0.20519,
+      "chg": 1.57
     },
     "WLFI-USD": {
       "M": "2D",
       "W": "1",
       "D": "1",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2-1-1d"
-      },
-      "lc": 0.007155,
-      "chg": -2.19
-    },
-    "XDC-USD": {
-      "M": "2D",
-      "W": "1",
-      "D": "F2U",
-      "ft": "d",
-      "fd": {
-        "M": "d",
-        "W": "d",
-        "D": "d"
-      },
-      "cb": {
-        "M": "2d-2d",
-        "W": "3-1d",
-        "D": "2u-F2u"
-      },
-      "lc": 0.024598,
-      "chg": -0.3
-    },
-    "XLM-USD": {
-      "M": "F2D",
-      "W": "1",
-      "D": "2U",
       "ft": "",
       "fd": {
         "M": "d",
@@ -5041,12 +5042,48 @@
         "D": "u"
       },
       "cb": {
+        "M": "2d-2d",
+        "W": "2d-1u",
+        "D": "2-1-1-1u"
+      },
+      "lc": 0.007334,
+      "chg": 2.5
+    },
+    "XDC-USD": {
+      "M": "F2D",
+      "W": "1",
+      "D": "3U",
+      "ft": "u",
+      "fd": {
+        "M": "u",
+        "W": "u",
+        "D": "u"
+      },
+      "cb": {
+        "M": "2d-F2d",
+        "W": "3-1u",
+        "D": "F2u-3u"
+      },
+      "lc": 0.025337,
+      "chg": 3.0
+    },
+    "XLM-USD": {
+      "M": "F2D",
+      "W": "1",
+      "D": "1",
+      "ft": "",
+      "fd": {
+        "M": "d",
+        "W": "u",
+        "D": "d"
+      },
+      "cb": {
         "M": "2d-F2d",
         "W": "2d-1u",
-        "D": "2u-2u"
+        "D": "2u-1d"
       },
-      "lc": 0.123664,
-      "chg": 3.25
+      "lc": 0.121356,
+      "chg": -1.87
     },
     "XMR-USD": {
       "M": "2D",
@@ -5063,31 +5100,31 @@
         "W": "3-2d-1u",
         "D": "2u-2u"
       },
-      "lc": 315.845,
-      "chg": 6.32
+      "lc": 346.113,
+      "chg": 9.58
     },
     "XPL-USD": {
       "M": "2D",
       "W": "F2D",
-      "D": "F2D",
+      "D": "1",
       "ft": "",
       "fd": {
         "M": "d",
         "W": "u",
-        "D": "u"
+        "D": "d"
       },
       "cb": {
         "M": "2d-2d",
         "W": "2d-F2d",
-        "D": "2d-F2d"
+        "D": "F2d-1d"
       },
-      "lc": 0.026145,
-      "chg": 12.27
+      "lc": 0.024579,
+      "chg": -5.99
     },
     "XRP-USD": {
       "M": "2D",
       "W": "1",
-      "D": "2U",
+      "D": "1",
       "ft": "",
       "fd": {
         "M": "d",
@@ -5097,32 +5134,32 @@
       "cb": {
         "M": "2d-2d",
         "W": "2d-1u",
-        "D": "2u-2u"
+        "D": "2u-1u"
       },
-      "lc": 0.787904,
-      "chg": 2.31
+      "lc": 0.788933,
+      "chg": 0.13
     },
     "ZEC-USD": {
       "M": "1",
       "W": "1",
-      "D": "2D",
-      "ft": "d",
+      "D": "1",
+      "ft": "",
       "fd": {
         "M": "d",
         "W": "d",
-        "D": "d"
+        "D": "u"
       },
       "cb": {
         "M": "2d-1d",
         "W": "F2u-1d",
-        "D": "2-1-2d"
+        "D": "2d-1u"
       },
-      "lc": 741.978,
-      "chg": -9.67
+      "lc": 768.537,
+      "chg": 3.58
     },
     "ZRO-USD": {
       "M": "2D",
-      "W": "1",
+      "W": "2D",
       "D": "2D",
       "ft": "d",
       "fd": {
@@ -5132,32 +5169,44 @@
       },
       "cb": {
         "M": "2d-2d",
-        "W": "2d-1d",
-        "D": "2-1-1-2d"
+        "W": "2d-2d",
+        "D": "2d-2d"
       },
-      "lc": 0.664945,
-      "chg": -4.37
+      "lc": 0.636741,
+      "chg": -4.24
     }
   },
   "sfp_signals": [
     {
-      "ticker": "DASH-USD",
-      "tf": "M",
+      "ticker": "BSV-USD",
+      "tf": "W",
       "direction": "bullish",
+      "stage": "confirmed",
+      "date": "2026-12-08",
+      "swing_price": 13.49006462097168,
+      "swing_date": "2026-11-22",
+      "oppos_price": 14.660472869873047,
+      "oppos_date": "2026-11-29",
+      "sfp_extreme": 11.069561004638672
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "D",
+      "direction": "bearish",
       "stage": "formed",
-      "date": "2026-12-07",
-      "swing_price": 28.999649047851562,
-      "swing_date": "2026-07-31",
-      "oppos_price": 78.1575927734375,
-      "oppos_date": "2026-09-30",
-      "sfp_extreme": 25.69867706298828
+      "date": "2026-12-08",
+      "swing_price": 0.11072400212287903,
+      "swing_date": "2026-12-01",
+      "oppos_price": 0.08025600016117096,
+      "oppos_date": "2026-12-05",
+      "sfp_extreme": 0.11173500120639801
     },
     {
       "ticker": "GRT-USD",
       "tf": "M",
       "direction": "bullish",
       "stage": "formed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "swing_price": 0.013000000268220901,
       "swing_date": "2026-08-31",
       "oppos_price": 0.03647800162434578,
@@ -5169,24 +5218,12 @@
       "tf": "M",
       "direction": "bullish",
       "stage": "formed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "swing_price": 0.025036999955773354,
       "swing_date": "2026-08-31",
       "oppos_price": 0.04997500032186508,
       "oppos_date": "2026-09-30",
       "sfp_extreme": 0.01976899988949299
-    },
-    {
-      "ticker": "LIT-USD",
-      "tf": "D",
-      "direction": "bullish",
-      "stage": "formed",
-      "date": "2026-12-07",
-      "swing_price": 1.8729909658432007,
-      "swing_date": "2026-12-04",
-      "oppos_price": 2.2436299324035645,
-      "oppos_date": "2026-12-06",
-      "sfp_extreme": 1.8715490102767944
     }
   ],
   "bf_signals": [
@@ -5195,7 +5232,7 @@
       "tf": "M",
       "direction": "short",
       "stage": "target_hit",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 0.6081479787826538,
       "swing_date": "2026-07-31",
       "target": 0.3659310042858124,
@@ -5206,246 +5243,312 @@
       "tf": "D",
       "direction": "short",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.12269599735736847,
-      "swing_date": "2026-10-14",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "short",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.12161099910736084,
-      "swing_date": "2026-10-16",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "short",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.11646199971437454,
-      "swing_date": "2026-10-21",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07"
+      "date": "2026-12-08",
+      "level": 0.1097240000963211,
+      "swing_date": "2026-12-03",
+      "target": 0.09001299738883972,
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "ARB-USD",
       "tf": "W",
       "direction": "short",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 0.10896000266075134,
       "swing_date": "2026-08-23",
       "target": 0.08351200073957443,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "BCH-USD",
-      "tf": "D",
-      "direction": "long",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 180.9502716064453,
-      "swing_date": "2026-11-21",
-      "target": 219.11341857910156,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "BCH-USD",
       "tf": "W",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 180.9502716064453,
       "swing_date": "2026-11-22",
       "target": 219.11341857910156,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
     },
     {
-      "ticker": "DASH-USD",
+      "ticker": "BSV-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "reclaimed",
+      "date": "2026-12-08",
+      "level": 15.502182006835938,
+      "swing_date": "2026-09-16",
+      "target": 24.383825302124023,
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "BSV-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 14.177433013916016,
+      "swing_date": "2026-11-14",
+      "target": 15.173456192016602,
+      "target_date": "2026-11-25"
+    },
+    {
+      "ticker": "BSV-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 13.49006462097168,
+      "swing_date": "2026-11-21",
+      "target": 14.660472869873047,
+      "target_date": "2026-12-06"
+    },
+    {
+      "ticker": "BSV-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 13.728513717651367,
+      "swing_date": "2026-11-25",
+      "target": 14.660472869873047,
+      "target_date": "2026-11-29"
+    },
+    {
+      "ticker": "BSV-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 13.713438034057617,
+      "swing_date": "2026-11-29",
+      "target": 14.536181449890137,
+      "target_date": "2026-12-06"
+    },
+    {
+      "ticker": "BSV-USD",
       "tf": "W",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 29.513647079467773,
-      "swing_date": "2026-08-16",
-      "target": 78.1575927734375,
-      "target_date": "2026-12-07"
+      "date": "2026-12-08",
+      "level": 15.502182006835938,
+      "swing_date": "2026-09-20",
+      "target": 24.383825302124023,
+      "target_date": "2026-12-08"
     },
     {
-      "ticker": "DASH-USD",
-      "tf": "M",
+      "ticker": "BSV-USD",
+      "tf": "W",
       "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 13.49006462097168,
+      "swing_date": "2026-11-22",
+      "target": 14.660472869873047,
+      "target_date": "2026-12-06"
+    },
+    {
+      "ticker": "DOT-USD",
+      "tf": "D",
+      "direction": "short",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 28.999649047851562,
-      "swing_date": "2026-07-31",
-      "target": 78.1575927734375,
-      "target_date": "2026-12-07"
+      "date": "2026-12-08",
+      "level": 0.5364450216293335,
+      "swing_date": "2026-12-06",
+      "target": 0.5103480219841003,
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 0.09070699661970139,
+      "swing_date": "2026-11-25",
+      "target": 0.11072400212287903,
+      "target_date": "2026-12-06"
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 0.0965690016746521,
+      "swing_date": "2026-11-29",
+      "target": 0.11072400212287903,
+      "target_date": "2026-12-03"
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "D",
+      "direction": "short",
+      "stage": "reclaimed",
+      "date": "2026-12-08",
+      "level": 0.11072400212287903,
+      "swing_date": "2026-12-01",
+      "target": 0.08025600016117096,
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "GRT-USD",
       "tf": "M",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 0.013000000268220901,
       "swing_date": "2026-08-31",
       "target": 0.03647800162434578,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "KAS-USD",
       "tf": "D",
       "direction": "long",
       "stage": "target_hit",
-      "date": "2026-12-07",
-      "level": 0.02508299984037876,
-      "swing_date": "2026-11-25",
-      "target": 0.027362000197172165,
-      "target_date": "2026-12-06"
+      "date": "2026-12-08",
+      "level": 0.02407499961555004,
+      "swing_date": "2026-11-21",
+      "target": 0.029200000688433647,
+      "target_date": "2026-12-03"
     },
     {
       "ticker": "KAS-USD",
-      "tf": "D",
+      "tf": "W",
       "direction": "long",
       "stage": "target_hit",
-      "date": "2026-12-07",
-      "level": 0.02528100088238716,
-      "swing_date": "2026-11-29",
-      "target": 0.026876000687479973,
+      "date": "2026-12-08",
+      "level": 0.02407499961555004,
+      "swing_date": "2026-11-22",
+      "target": 0.029200000688433647,
       "target_date": "2026-12-06"
-    },
-    {
-      "ticker": "KAS-USD",
-      "tf": "D",
-      "direction": "short",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.027362000197172165,
-      "swing_date": "2026-11-27",
-      "target": 0.01976899988949299,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "KAS-USD",
-      "tf": "D",
-      "direction": "short",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.026876000687479973,
-      "swing_date": "2026-12-01",
-      "target": 0.01976899988949299,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "LIT-USD",
-      "tf": "D",
-      "direction": "long",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 1.8729909658432007,
-      "swing_date": "2026-12-04",
-      "target": 2.2436299324035645,
-      "target_date": "2026-12-07"
     },
     {
       "ticker": "LIT-USD",
       "tf": "W",
       "direction": "short",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 1.9053759574890137,
       "swing_date": "2026-06-21",
       "target": 1.477046012878418,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "NEAR-USD",
+      "tf": "D",
+      "direction": "short",
+      "stage": "reclaimed",
+      "date": "2026-12-08",
+      "level": 3.0218350887298584,
+      "swing_date": "2026-12-06",
+      "target": 2.7218809127807617,
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "OKB-USD",
       "tf": "D",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 73.72974395751953,
-      "swing_date": "2026-11-21",
+      "date": "2026-12-08",
+      "level": 77.1160659790039,
+      "swing_date": "2026-11-25",
       "target": 87.87190246582031,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "OKB-USD",
       "tf": "W",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 73.72974395751953,
       "swing_date": "2026-11-22",
       "target": 87.87190246582031,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
     },
     {
-      "ticker": "SKY-USD",
+      "ticker": "SEI-USD",
       "tf": "D",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.04461999982595444,
-      "swing_date": "2026-11-29",
-      "target": 0.05667800083756447,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "SYRUP-USD",
-      "tf": "D",
-      "direction": "long",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.06379199773073196,
-      "swing_date": "2026-11-29",
-      "target": 0.07996200025081635,
-      "target_date": "2026-12-07"
-    },
-    {
-      "ticker": "XLM-USD",
-      "tf": "D",
-      "direction": "long",
-      "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.11979799717664719,
+      "date": "2026-12-08",
+      "level": 0.03111799992620945,
       "swing_date": "2026-11-25",
-      "target": 0.13033699989318848,
-      "target_date": "2026-12-07"
+      "target": 0.04108399897813797,
+      "target_date": "2026-12-08"
     },
     {
-      "ticker": "XLM-USD",
+      "ticker": "SEI-USD",
+      "tf": "D",
+      "direction": "short",
+      "stage": "reclaimed",
+      "date": "2026-12-08",
+      "level": 0.03243099898099899,
+      "swing_date": "2026-12-06",
+      "target": 0.030269000679254532,
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "XDC-USD",
       "tf": "D",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
-      "level": 0.12004700303077698,
-      "swing_date": "2026-11-29",
-      "target": 0.12689299881458282,
-      "target_date": "2026-12-07"
+      "date": "2026-12-08",
+      "level": 0.02469399943947792,
+      "swing_date": "2026-11-30",
+      "target": 0.027511000633239746,
+      "target_date": "2026-12-08"
     },
     {
       "ticker": "XMR-USD",
       "tf": "W",
       "direction": "long",
       "stage": "reclaimed",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "level": 299.95452880859375,
       "swing_date": "2026-06-28",
       "target": 655.1002807617188,
-      "target_date": "2026-12-07"
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "ZEC-USD",
+      "tf": "D",
+      "direction": "long",
+      "stage": "reclaimed",
+      "date": "2026-12-08",
+      "level": 748.70263671875,
+      "swing_date": "2026-12-05",
+      "target": 853.6983032226562,
+      "target_date": "2026-12-08"
+    },
+    {
+      "ticker": "ZRO-USD",
+      "tf": "W",
+      "direction": "short",
+      "stage": "target_hit",
+      "date": "2026-12-08",
+      "level": 0.9585599899291992,
+      "swing_date": "2026-08-02",
+      "target": 0.6503570079803467,
+      "target_date": "2026-12-06"
     }
   ],
   "bf_active": {
     "long": [
+      {
+        "ticker": "AAVE-USD",
+        "tf": "W",
+        "level": 85.16793823242188,
+        "swing_date": "2026-08-16",
+        "target": 187.29409790039062,
+        "target_date": "2026-12-06",
+        "magnitude": 102.12615966796875,
+        "expected_move": 98.72602844238281,
+        "risk": 3.4001312255859375
+      },
       {
         "ticker": "ALGO-USD",
         "tf": "W",
@@ -5454,8 +5557,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-11-15",
         "magnitude": 0.06680900603532791,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.03518299758434296
+        "expected_move": 0.045360006392002106,
+        "risk": 0.021448999643325806
       },
       {
         "ticker": "ALGO-USD",
@@ -5465,8 +5568,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-11-30",
         "magnitude": 0.06680900603532791,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.03518299758434296
+        "expected_move": 0.045360006392002106,
+        "risk": 0.021448999643325806
       },
       {
         "ticker": "ALGO-USD",
@@ -5476,8 +5579,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-11-15",
         "magnitude": 0.0657690092921257,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.03414300084114075
+        "expected_move": 0.045360006392002106,
+        "risk": 0.020409002900123596
       },
       {
         "ticker": "ALGO-USD",
@@ -5487,8 +5590,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-12-06",
         "magnitude": 0.05884600430727005,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.027219995856285095
+        "expected_move": 0.045360006392002106,
+        "risk": 0.013485997915267944
       },
       {
         "ticker": "ALGO-USD",
@@ -5498,8 +5601,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-12-03",
         "magnitude": 0.05737200379371643,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.025745995342731476
+        "expected_move": 0.045360006392002106,
+        "risk": 0.012011997401714325
       },
       {
         "ticker": "ALGO-USD",
@@ -5509,19 +5612,8 @@
         "target": 0.14257700741291046,
         "target_date": "2026-12-06",
         "magnitude": 0.05737200379371643,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.025745995342731476
-      },
-      {
-        "ticker": "ALGO-USD",
-        "tf": "D",
-        "level": 0.10308600217103958,
-        "swing_date": "2026-09-24",
-        "target": 0.14257700741291046,
-        "target_date": "2026-10-24",
-        "magnitude": 0.03949100524187088,
-        "expected_move": 0.031626008450984955,
-        "risk": 0.007864996790885925
+        "expected_move": 0.045360006392002106,
+        "risk": 0.012011997401714325
       },
       {
         "ticker": "APT-USD",
@@ -5531,8 +5623,8 @@
         "target": 0.4112490117549896,
         "target_date": "2026-12-06",
         "magnitude": 0.07208502292633057,
-        "expected_move": 0.056710004806518555,
-        "risk": 0.015375018119812012
+        "expected_move": 0.055995017290115356,
+        "risk": 0.01609000563621521
       },
       {
         "ticker": "APT-USD",
@@ -5542,8 +5634,8 @@
         "target": 0.4112490117549896,
         "target_date": "2026-12-06",
         "magnitude": 0.07208502292633057,
-        "expected_move": 0.056710004806518555,
-        "risk": 0.015375018119812012
+        "expected_move": 0.055995017290115356,
+        "risk": 0.01609000563621521
       },
       {
         "ticker": "APT-USD",
@@ -5553,19 +5645,8 @@
         "target": 0.39499199390411377,
         "target_date": "2026-12-03",
         "magnitude": 0.0455859899520874,
-        "expected_move": 0.0404529869556427,
-        "risk": 0.005133002996444702
-      },
-      {
-        "ticker": "ARB-USD",
-        "tf": "D",
-        "level": 0.10484100133180618,
-        "swing_date": "2026-11-25",
-        "target": 0.12389399856328964,
-        "target_date": "2026-12-06",
-        "magnitude": 0.01905299723148346,
-        "expected_move": 0.018164999783039093,
-        "risk": 0.0008879974484443665
+        "expected_move": 0.0397379994392395,
+        "risk": 0.0058479905128479
       },
       {
         "ticker": "BCH-USD",
@@ -5575,8 +5656,8 @@
         "target": 363.7538757324219,
         "target_date": "2026-11-22",
         "magnitude": 182.511962890625,
-        "expected_move": 177.87969970703125,
-        "risk": 4.63226318359375
+        "expected_move": 176.5264892578125,
+        "risk": 5.9854736328125
       },
       {
         "ticker": "BCH-USD",
@@ -5586,8 +5667,8 @@
         "target": 219.11341857910156,
         "target_date": "2026-12-07",
         "magnitude": 38.16314697265625,
-        "expected_move": 33.23924255371094,
-        "risk": 4.9239044189453125
+        "expected_move": 31.886032104492188,
+        "risk": 6.2771148681640625
       },
       {
         "ticker": "BCH-USD",
@@ -5595,10 +5676,10 @@
         "level": 180.9502716064453,
         "swing_date": "2026-11-22",
         "target": 219.11341857910156,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 38.16314697265625,
-        "expected_move": 33.23924255371094,
-        "risk": 4.9239044189453125
+        "expected_move": 31.886032104492188,
+        "risk": 6.2771148681640625
       },
       {
         "ticker": "BSV-USD",
@@ -5608,52 +5689,30 @@
         "target": 24.383825302124023,
         "target_date": "2026-12-06",
         "magnitude": 12.182570457458496,
-        "expected_move": 10.635783195495605,
-        "risk": 1.5467872619628906
+        "expected_move": 8.763443946838379,
+        "risk": 3.419126510620117
       },
       {
         "ticker": "BSV-USD",
         "tf": "D",
-        "level": 13.49006462097168,
-        "swing_date": "2026-11-21",
-        "target": 14.660472869873047,
-        "target_date": "2026-12-06",
-        "magnitude": 1.1704082489013672,
-        "expected_move": 0.9124307632446289,
-        "risk": 0.2579774856567383
+        "level": 15.502182006835938,
+        "swing_date": "2026-09-16",
+        "target": 24.383825302124023,
+        "target_date": "2026-12-08",
+        "magnitude": 8.881643295288086,
+        "expected_move": 8.763443946838379,
+        "risk": 0.11819934844970703
       },
       {
         "ticker": "BSV-USD",
         "tf": "W",
-        "level": 13.49006462097168,
-        "swing_date": "2026-11-22",
-        "target": 14.660472869873047,
-        "target_date": "2026-12-06",
-        "magnitude": 1.1704082489013672,
-        "expected_move": 0.9124307632446289,
-        "risk": 0.2579774856567383
-      },
-      {
-        "ticker": "BSV-USD",
-        "tf": "D",
-        "level": 13.728513717651367,
-        "swing_date": "2026-11-25",
-        "target": 14.660472869873047,
-        "target_date": "2026-11-29",
-        "magnitude": 0.9319591522216797,
-        "expected_move": 0.9124307632446289,
-        "risk": 0.01952838897705078
-      },
-      {
-        "ticker": "BSV-USD",
-        "tf": "D",
-        "level": 13.713438034057617,
-        "swing_date": "2026-11-29",
-        "target": 14.536181449890137,
-        "target_date": "2026-12-06",
-        "magnitude": 0.8227434158325195,
-        "expected_move": 0.7881393432617188,
-        "risk": 0.03460407257080078
+        "level": 15.502182006835938,
+        "swing_date": "2026-09-20",
+        "target": 24.383825302124023,
+        "target_date": "2026-12-08",
+        "magnitude": 8.881643295288086,
+        "expected_move": 8.763443946838379,
+        "risk": 0.11819934844970703
       },
       {
         "ticker": "CAKE-USD",
@@ -5663,41 +5722,8 @@
         "target": 2.8590140342712402,
         "target_date": "2026-12-06",
         "magnitude": 1.5982950925827026,
-        "expected_move": 1.536864995956421,
-        "risk": 0.06143009662628174
-      },
-      {
-        "ticker": "DASH-USD",
-        "tf": "W",
-        "level": 28.999649047851562,
-        "swing_date": "2026-08-02",
-        "target": 78.1575927734375,
-        "target_date": "2026-12-06",
-        "magnitude": 49.15794372558594,
-        "expected_move": 48.45346641540527,
-        "risk": 0.7044773101806641
-      },
-      {
-        "ticker": "DASH-USD",
-        "tf": "M",
-        "level": 28.999649047851562,
-        "swing_date": "2026-07-31",
-        "target": 78.1575927734375,
-        "target_date": "2026-12-07",
-        "magnitude": 49.15794372558594,
-        "expected_move": 48.45346641540527,
-        "risk": 0.7044773101806641
-      },
-      {
-        "ticker": "DASH-USD",
-        "tf": "W",
-        "level": 29.513647079467773,
-        "swing_date": "2026-08-16",
-        "target": 78.1575927734375,
-        "target_date": "2026-12-07",
-        "magnitude": 48.64394569396973,
-        "expected_move": 48.45346641540527,
-        "risk": 0.19047927856445312
+        "expected_move": 1.5400140285491943,
+        "risk": 0.0582810640335083
       },
       {
         "ticker": "ENA-USD",
@@ -5707,8 +5733,30 @@
         "target": 0.29311901330947876,
         "target_date": "2026-12-06",
         "magnitude": 0.21144301444292068,
-        "expected_move": 0.2048090100288391,
-        "risk": 0.0066340044140815735
+        "expected_move": 0.18352201581001282,
+        "risk": 0.027920998632907867
+      },
+      {
+        "ticker": "ENA-USD",
+        "tf": "D",
+        "level": 0.09027200192213058,
+        "swing_date": "2026-11-21",
+        "target": 0.11492700129747391,
+        "target_date": "2026-12-06",
+        "magnitude": 0.024654999375343323,
+        "expected_move": 0.005330003798007965,
+        "risk": 0.019324995577335358
+      },
+      {
+        "ticker": "ENA-USD",
+        "tf": "W",
+        "level": 0.09027200192213058,
+        "swing_date": "2026-11-22",
+        "target": 0.11492700129747391,
+        "target_date": "2026-12-06",
+        "magnitude": 0.024654999375343323,
+        "expected_move": 0.005330003798007965,
+        "risk": 0.019324995577335358
       },
       {
         "ticker": "ETHFI-USD",
@@ -5718,8 +5766,8 @@
         "target": 0.8177449703216553,
         "target_date": "2026-12-06",
         "magnitude": 0.4675849676132202,
-        "expected_move": 0.452707976102829,
-        "risk": 0.014876991510391235
+        "expected_move": 0.45497795939445496,
+        "risk": 0.012607008218765259
       },
       {
         "ticker": "GRT-USD",
@@ -5729,8 +5777,8 @@
         "target": 0.03647800162434578,
         "target_date": "2026-12-06",
         "magnitude": 0.023478001356124878,
-        "expected_move": 0.021580001339316368,
-        "risk": 0.0018980000168085098
+        "expected_move": 0.021940001286566257,
+        "risk": 0.0015380000695586205
       },
       {
         "ticker": "GRT-USD",
@@ -5738,43 +5786,10 @@
         "level": 0.013000000268220901,
         "swing_date": "2026-08-31",
         "target": 0.03647800162434578,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 0.023478001356124878,
-        "expected_move": 0.021580001339316368,
-        "risk": 0.0018980000168085098
-      },
-      {
-        "ticker": "HBAR-USD",
-        "tf": "D",
-        "level": 0.04830100014805794,
-        "swing_date": "2026-11-21",
-        "target": 0.056359998881816864,
-        "target_date": "2026-12-03",
-        "magnitude": 0.008058998733758926,
-        "expected_move": 0.007300000637769699,
-        "risk": 0.0007589980959892273
-      },
-      {
-        "ticker": "HBAR-USD",
-        "tf": "W",
-        "level": 0.04830100014805794,
-        "swing_date": "2026-11-22",
-        "target": 0.056359998881816864,
-        "target_date": "2026-12-06",
-        "magnitude": 0.008058998733758926,
-        "expected_move": 0.007300000637769699,
-        "risk": 0.0007589980959892273
-      },
-      {
-        "ticker": "HBAR-USD",
-        "tf": "D",
-        "level": 0.04859999939799309,
-        "swing_date": "2026-11-25",
-        "target": 0.05581900104880333,
-        "target_date": "2026-12-03",
-        "magnitude": 0.007219001650810242,
-        "expected_move": 0.0067590028047561646,
-        "risk": 0.00045999884605407715
+        "expected_move": 0.021940001286566257,
+        "risk": 0.0015380000695586205
       },
       {
         "ticker": "HYPE-USD",
@@ -5784,8 +5799,8 @@
         "target": 71.13170623779297,
         "target_date": "2026-12-05",
         "magnitude": 15.264053344726562,
-        "expected_move": 13.322364807128906,
-        "risk": 1.9416885375976562
+        "expected_move": 11.847999572753906,
+        "risk": 3.4160537719726562
       },
       {
         "ticker": "HYPE-USD",
@@ -5795,8 +5810,8 @@
         "target": 71.13170623779297,
         "target_date": "2026-12-06",
         "magnitude": 15.264053344726562,
-        "expected_move": 13.322364807128906,
-        "risk": 1.9416885375976562
+        "expected_move": 11.847999572753906,
+        "risk": 3.4160537719726562
       },
       {
         "ticker": "HYPE-USD",
@@ -5806,8 +5821,8 @@
         "target": 71.13170623779297,
         "target_date": "2026-12-05",
         "magnitude": 14.934608459472656,
-        "expected_move": 13.322364807128906,
-        "risk": 1.61224365234375
+        "expected_move": 11.847999572753906,
+        "risk": 3.08660888671875
       },
       {
         "ticker": "HYPE-USD",
@@ -5817,8 +5832,8 @@
         "target": 65.81101989746094,
         "target_date": "2026-12-05",
         "magnitude": 8.599727630615234,
-        "expected_move": 8.001678466796875,
-        "risk": 0.5980491638183594
+        "expected_move": 6.527313232421875,
+        "risk": 2.0724143981933594
       },
       {
         "ticker": "INJ-USD",
@@ -5828,30 +5843,8 @@
         "target": 9.373872756958008,
         "target_date": "2026-12-06",
         "magnitude": 4.711705684661865,
-        "expected_move": 4.0767035484313965,
-        "risk": 0.6350021362304688
-      },
-      {
-        "ticker": "INJ-USD",
-        "tf": "D",
-        "level": 5.176271915435791,
-        "swing_date": "2026-09-16",
-        "target": 9.373872756958008,
-        "target_date": "2026-12-06",
-        "magnitude": 4.197600841522217,
-        "expected_move": 4.0767035484313965,
-        "risk": 0.12089729309082031
-      },
-      {
-        "ticker": "INJ-USD",
-        "tf": "W",
-        "level": 5.176271915435791,
-        "swing_date": "2026-09-20",
-        "target": 9.373872756958008,
-        "target_date": "2026-12-06",
-        "magnitude": 4.197600841522217,
-        "expected_move": 4.0767035484313965,
-        "risk": 0.12089729309082031
+        "expected_move": 4.2993998527526855,
+        "risk": 0.4123058319091797
       },
       {
         "ticker": "JST-USD",
@@ -5861,8 +5854,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-05",
         "magnitude": 0.040168002247810364,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.009351998567581177
+        "expected_move": 0.028076007962226868,
+        "risk": 0.012091994285583496
       },
       {
         "ticker": "JST-USD",
@@ -5872,8 +5865,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-06",
         "magnitude": 0.040168002247810364,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.009351998567581177
+        "expected_move": 0.028076007962226868,
+        "risk": 0.012091994285583496
       },
       {
         "ticker": "JST-USD",
@@ -5883,8 +5876,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-06",
         "magnitude": 0.03676299750804901,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.005946993827819824
+        "expected_move": 0.028076007962226868,
+        "risk": 0.008686989545822144
       },
       {
         "ticker": "JST-USD",
@@ -5894,8 +5887,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-06",
         "magnitude": 0.03651599586009979,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.0056999921798706055
+        "expected_move": 0.028076007962226868,
+        "risk": 0.008439987897872925
       },
       {
         "ticker": "JST-USD",
@@ -5905,8 +5898,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-06",
         "magnitude": 0.03651599586009979,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.0056999921798706055
+        "expected_move": 0.028076007962226868,
+        "risk": 0.008439987897872925
       },
       {
         "ticker": "JST-USD",
@@ -5916,8 +5909,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-04",
         "magnitude": 0.03604000806808472,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.00522400438785553
+        "expected_move": 0.028076007962226868,
+        "risk": 0.007964000105857849
       },
       {
         "ticker": "JST-USD",
@@ -5927,8 +5920,8 @@
         "target": 0.17521700263023376,
         "target_date": "2026-12-06",
         "magnitude": 0.03350800275802612,
-        "expected_move": 0.030816003680229187,
-        "risk": 0.002691999077796936
+        "expected_move": 0.028076007962226868,
+        "risk": 0.005431994795799255
       },
       {
         "ticker": "KAS-USD",
@@ -5938,8 +5931,8 @@
         "target": 0.04997500032186508,
         "target_date": "2026-11-22",
         "magnitude": 0.024938000366091728,
-        "expected_move": 0.023432999849319458,
-        "risk": 0.0015050005167722702
+        "expected_move": 0.023252999410033226,
+        "risk": 0.0016850009560585022
       },
       {
         "ticker": "KAS-USD",
@@ -5949,30 +5942,8 @@
         "target": 0.04997500032186508,
         "target_date": "2026-11-30",
         "magnitude": 0.024938000366091728,
-        "expected_move": 0.023432999849319458,
-        "risk": 0.0015050005167722702
-      },
-      {
-        "ticker": "KAS-USD",
-        "tf": "D",
-        "level": 0.02407499961555004,
-        "swing_date": "2026-11-21",
-        "target": 0.029200000688433647,
-        "target_date": "2026-12-03",
-        "magnitude": 0.005125001072883606,
-        "expected_move": 0.0026580002158880234,
-        "risk": 0.0024670008569955826
-      },
-      {
-        "ticker": "KAS-USD",
-        "tf": "W",
-        "level": 0.02407499961555004,
-        "swing_date": "2026-11-22",
-        "target": 0.029200000688433647,
-        "target_date": "2026-12-06",
-        "magnitude": 0.005125001072883606,
-        "expected_move": 0.0026580002158880234,
-        "risk": 0.0024670008569955826
+        "expected_move": 0.023252999410033226,
+        "risk": 0.0016850009560585022
       },
       {
         "ticker": "LINK-USD",
@@ -5982,19 +5953,8 @@
         "target": 15.743940353393555,
         "target_date": "2026-12-06",
         "magnitude": 8.72153615951538,
-        "expected_move": 8.318983554840088,
-        "risk": 0.40255260467529297
-      },
-      {
-        "ticker": "LIT-USD",
-        "tf": "D",
-        "level": 1.8729909658432007,
-        "swing_date": "2026-12-04",
-        "target": 2.2436299324035645,
-        "target_date": "2026-12-07",
-        "magnitude": 0.37063896656036377,
-        "expected_move": 0.3587648868560791,
-        "risk": 0.011874079704284668
+        "expected_move": 8.475085258483887,
+        "risk": 0.24645090103149414
       },
       {
         "ticker": "NEAR-USD",
@@ -6004,8 +5964,8 @@
         "target": 3.550110101699829,
         "target_date": "2026-12-05",
         "magnitude": 0.9790840148925781,
-        "expected_move": 0.6132001876831055,
-        "risk": 0.36588382720947266
+        "expected_move": 0.6156032085418701,
+        "risk": 0.363480806350708
       },
       {
         "ticker": "NEAR-USD",
@@ -6015,8 +5975,8 @@
         "target": 3.550110101699829,
         "target_date": "2026-12-06",
         "magnitude": 0.9790840148925781,
-        "expected_move": 0.6132001876831055,
-        "risk": 0.36588382720947266
+        "expected_move": 0.6156032085418701,
+        "risk": 0.363480806350708
       },
       {
         "ticker": "NEAR-USD",
@@ -6026,8 +5986,8 @@
         "target": 3.550110101699829,
         "target_date": "2026-12-05",
         "magnitude": 0.8361999988555908,
-        "expected_move": 0.6132001876831055,
-        "risk": 0.22299981117248535
+        "expected_move": 0.6156032085418701,
+        "risk": 0.2205967903137207
       },
       {
         "ticker": "NEAR-USD",
@@ -6037,19 +5997,19 @@
         "target": 3.550110101699829,
         "target_date": "2026-12-04",
         "magnitude": 0.6935110092163086,
-        "expected_move": 0.6132001876831055,
-        "risk": 0.08031082153320312
+        "expected_move": 0.6156032085418701,
+        "risk": 0.07790780067443848
       },
       {
-        "ticker": "NIGHT-USD",
-        "tf": "D",
-        "level": 0.0447550006210804,
-        "swing_date": "2026-12-03",
-        "target": 0.05121399834752083,
-        "target_date": "2026-12-06",
-        "magnitude": 0.00645899772644043,
-        "expected_move": 0.006317999213933945,
-        "risk": 0.00014099851250648499
+        "ticker": "OKB-USD",
+        "tf": "W",
+        "level": 76.80815887451172,
+        "swing_date": "2026-07-12",
+        "target": 140.78395080566406,
+        "target_date": "2026-11-22",
+        "magnitude": 63.975791931152344,
+        "expected_move": 61.922645568847656,
+        "risk": 2.0531463623046875
       },
       {
         "ticker": "OKB-USD",
@@ -6059,8 +6019,8 @@
         "target": 87.87190246582031,
         "target_date": "2026-12-07",
         "magnitude": 14.142158508300781,
-        "expected_move": 12.295547485351562,
-        "risk": 1.8466110229492188
+        "expected_move": 9.010597229003906,
+        "risk": 5.131561279296875
       },
       {
         "ticker": "OKB-USD",
@@ -6068,10 +6028,21 @@
         "level": 73.72974395751953,
         "swing_date": "2026-11-22",
         "target": 87.87190246582031,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 14.142158508300781,
-        "expected_move": 12.295547485351562,
-        "risk": 1.8466110229492188
+        "expected_move": 9.010597229003906,
+        "risk": 5.131561279296875
+      },
+      {
+        "ticker": "OKB-USD",
+        "tf": "D",
+        "level": 77.1160659790039,
+        "swing_date": "2026-11-25",
+        "target": 87.87190246582031,
+        "target_date": "2026-12-08",
+        "magnitude": 10.755836486816406,
+        "expected_move": 9.010597229003906,
+        "risk": 1.7452392578125
       },
       {
         "ticker": "PUMP-USD",
@@ -6081,8 +6052,8 @@
         "target": 0.0029990000184625387,
         "target_date": "2026-12-06",
         "magnitude": 0.0007960000075399876,
-        "expected_move": 0.0006709999870508909,
-        "risk": 0.00012500002048909664
+        "expected_move": 0.00062700011767447,
+        "risk": 0.00016899988986551762
       },
       {
         "ticker": "PUMP-USD",
@@ -6092,8 +6063,8 @@
         "target": 0.0029990000184625387,
         "target_date": "2026-12-06",
         "magnitude": 0.0007960000075399876,
-        "expected_move": 0.0006709999870508909,
-        "risk": 0.00012500002048909664
+        "expected_move": 0.00062700011767447,
+        "risk": 0.00016899988986551762
       },
       {
         "ticker": "PUMP-USD",
@@ -6103,8 +6074,8 @@
         "target": 0.0029990000184625387,
         "target_date": "2026-12-06",
         "magnitude": 0.0007100000511854887,
-        "expected_move": 0.0006709999870508909,
-        "risk": 3.900006413459778e-05
+        "expected_move": 0.00062700011767447,
+        "risk": 8.299993351101875e-05
       },
       {
         "ticker": "PYTH-USD",
@@ -6114,8 +6085,8 @@
         "target": 0.09977500140666962,
         "target_date": "2026-12-06",
         "magnitude": 0.062157999724149704,
-        "expected_move": 0.05900900065898895,
-        "risk": 0.0031489990651607513
+        "expected_move": 0.058958999812603,
+        "risk": 0.003198999911546707
       },
       {
         "ticker": "RAY-USD",
@@ -6125,8 +6096,8 @@
         "target": 2.5481979846954346,
         "target_date": "2026-12-04",
         "magnitude": 1.4836369752883911,
-        "expected_move": 1.3587009906768799,
-        "risk": 0.12493598461151123
+        "expected_move": 1.3557419776916504,
+        "risk": 0.12789499759674072
       },
       {
         "ticker": "RAY-USD",
@@ -6136,19 +6107,19 @@
         "target": 1.3917800188064575,
         "target_date": "2026-12-06",
         "magnitude": 0.22113502025604248,
-        "expected_move": 0.20228302478790283,
-        "risk": 0.01885199546813965
+        "expected_move": 0.19932401180267334,
+        "risk": 0.02181100845336914
       },
       {
-        "ticker": "SKY-USD",
+        "ticker": "SEI-USD",
         "tf": "D",
-        "level": 0.04461999982595444,
-        "swing_date": "2026-11-29",
-        "target": 0.05667800083756447,
-        "target_date": "2026-12-07",
-        "magnitude": 0.012058001011610031,
-        "expected_move": 0.011796001344919205,
-        "risk": 0.0002619996666908264
+        "level": 0.03111799992620945,
+        "swing_date": "2026-11-25",
+        "target": 0.04108399897813797,
+        "target_date": "2026-12-08",
+        "magnitude": 0.00996599905192852,
+        "expected_move": 0.00978899747133255,
+        "risk": 0.00017700158059597015
       },
       {
         "ticker": "STRK-USD",
@@ -6158,8 +6129,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-12-03",
         "magnitude": 0.09847700037062168,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.02781199850142002
+        "expected_move": 0.07518399879336357,
+        "risk": 0.02329300157725811
       },
       {
         "ticker": "STRK-USD",
@@ -6169,8 +6140,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-12-03",
         "magnitude": 0.09793099947273731,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.027265997603535652
+        "expected_move": 0.07518399879336357,
+        "risk": 0.02274700067937374
       },
       {
         "ticker": "STRK-USD",
@@ -6180,8 +6151,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-12-06",
         "magnitude": 0.09793099947273731,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.027265997603535652
+        "expected_move": 0.07518399879336357,
+        "risk": 0.02274700067937374
       },
       {
         "ticker": "STRK-USD",
@@ -6191,8 +6162,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-11-09",
         "magnitude": 0.08600899949669838,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.01534399762749672
+        "expected_move": 0.07518399879336357,
+        "risk": 0.010825000703334808
       },
       {
         "ticker": "STRK-USD",
@@ -6202,8 +6173,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-12-05",
         "magnitude": 0.08535400032997131,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.014688998460769653
+        "expected_move": 0.07518399879336357,
+        "risk": 0.010170001536607742
       },
       {
         "ticker": "STRK-USD",
@@ -6213,8 +6184,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-10-30",
         "magnitude": 0.08308200165629387,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.012416999787092209
+        "expected_move": 0.07518399879336357,
+        "risk": 0.007898002862930298
       },
       {
         "ticker": "STRK-USD",
@@ -6224,8 +6195,8 @@
         "target": 0.12407200038433075,
         "target_date": "2026-12-05",
         "magnitude": 0.0757560022175312,
-        "expected_move": 0.07066500186920166,
-        "risk": 0.005091000348329544
+        "expected_move": 0.07518399879336357,
+        "risk": 0.0005720034241676331
       },
       {
         "ticker": "STRK-USD",
@@ -6235,8 +6206,8 @@
         "target": 0.07053899765014648,
         "target_date": "2026-12-06",
         "magnitude": 0.04261399805545807,
-        "expected_move": 0.017131999135017395,
-        "risk": 0.025481998920440674
+        "expected_move": 0.021650996059179306,
+        "risk": 0.020963001996278763
       },
       {
         "ticker": "SYRUP-USD",
@@ -6246,8 +6217,8 @@
         "target": 0.07996200025081635,
         "target_date": "2026-12-07",
         "magnitude": 0.01617000252008438,
-        "expected_move": 0.011892996728420258,
-        "risk": 0.0042770057916641235
+        "expected_move": 0.005170002579689026,
+        "risk": 0.010999999940395355
       },
       {
         "ticker": "TRUMP-USD",
@@ -6257,8 +6228,19 @@
         "target": 1.0907939672470093,
         "target_date": "2026-12-04",
         "magnitude": 0.4095029830932617,
-        "expected_move": 0.34029799699783325,
-        "risk": 0.06920498609542847
+        "expected_move": 0.3518749475479126,
+        "risk": 0.05762803554534912
+      },
+      {
+        "ticker": "XDC-USD",
+        "tf": "D",
+        "level": 0.02469399943947792,
+        "swing_date": "2026-11-30",
+        "target": 0.027511000633239746,
+        "target_date": "2026-12-08",
+        "magnitude": 0.0028170011937618256,
+        "expected_move": 0.0021740011870861053,
+        "risk": 0.0006430000066757202
       },
       {
         "ticker": "XLM-USD",
@@ -6268,8 +6250,8 @@
         "target": 0.13807499408721924,
         "target_date": "2026-11-25",
         "magnitude": 0.017736993730068207,
-        "expected_move": 0.014410994946956635,
-        "risk": 0.0033259987831115723
+        "expected_move": 0.016718991100788116,
+        "risk": 0.0010180026292800903
       },
       {
         "ticker": "XLM-USD",
@@ -6279,8 +6261,8 @@
         "target": 0.13033699989318848,
         "target_date": "2026-12-07",
         "magnitude": 0.01053900271654129,
-        "expected_move": 0.006673000752925873,
-        "risk": 0.0038660019636154175
+        "expected_move": 0.008980996906757355,
+        "risk": 0.0015580058097839355
       },
       {
         "ticker": "XLM-USD",
@@ -6290,8 +6272,8 @@
         "target": 0.12689299881458282,
         "target_date": "2026-12-07",
         "magnitude": 0.006845995783805847,
-        "expected_move": 0.003228999674320221,
-        "risk": 0.0036169961094856262
+        "expected_move": 0.005536995828151703,
+        "risk": 0.0013089999556541443
       },
       {
         "ticker": "XMR-USD",
@@ -6299,10 +6281,10 @@
         "level": 299.95452880859375,
         "swing_date": "2026-06-28",
         "target": 655.1002807617188,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 355.145751953125,
-        "expected_move": 339.2554016113281,
-        "risk": 15.890350341796875
+        "expected_move": 308.98748779296875,
+        "risk": 46.15826416015625
       },
       {
         "ticker": "ZEC-USD",
@@ -6312,8 +6294,19 @@
         "target": 974.8034057617188,
         "target_date": "2026-12-03",
         "magnitude": 282.68133544921875,
-        "expected_move": 232.8258056640625,
-        "risk": 49.85552978515625
+        "expected_move": 206.2659912109375,
+        "risk": 76.41534423828125
+      },
+      {
+        "ticker": "ZEC-USD",
+        "tf": "D",
+        "level": 748.70263671875,
+        "swing_date": "2026-12-05",
+        "target": 853.6983032226562,
+        "target_date": "2026-12-08",
+        "magnitude": 104.99566650390625,
+        "expected_move": 85.160888671875,
+        "risk": 19.83477783203125
       }
     ],
     "short": [
@@ -6325,8 +6318,8 @@
         "target": 0.06973399966955185,
         "target_date": "2026-12-05",
         "magnitude": 0.06356700509786606,
-        "expected_move": 0.04121699929237366,
-        "risk": 0.0223500058054924
+        "expected_move": 0.027483001351356506,
+        "risk": 0.03608400374650955
       },
       {
         "ticker": "ALGO-USD",
@@ -6336,8 +6329,8 @@
         "target": 0.06973399966955185,
         "target_date": "2026-12-07",
         "magnitude": 0.05296199768781662,
-        "expected_move": 0.04121699929237366,
-        "risk": 0.011744998395442963
+        "expected_move": 0.027483001351356506,
+        "risk": 0.025478996336460114
       },
       {
         "ticker": "ALGO-USD",
@@ -6347,8 +6340,8 @@
         "target": 0.06973399966955185,
         "target_date": "2026-12-07",
         "magnitude": 0.05187699943780899,
-        "expected_move": 0.04121699929237366,
-        "risk": 0.010660000145435333
+        "expected_move": 0.027483001351356506,
+        "risk": 0.024393998086452484
       },
       {
         "ticker": "ALGO-USD",
@@ -6358,8 +6351,41 @@
         "target": 0.06973399966955185,
         "target_date": "2026-12-07",
         "magnitude": 0.04672800004482269,
-        "expected_move": 0.04121699929237366,
-        "risk": 0.005511000752449036
+        "expected_move": 0.027483001351356506,
+        "risk": 0.019244998693466187
+      },
+      {
+        "ticker": "ALGO-USD",
+        "tf": "D",
+        "level": 0.10590499639511108,
+        "swing_date": "2026-10-27",
+        "target": 0.06973399966955185,
+        "target_date": "2026-12-03",
+        "magnitude": 0.036170996725559235,
+        "expected_move": 0.027483001351356506,
+        "risk": 0.008687995374202728
+      },
+      {
+        "ticker": "ALGO-USD",
+        "tf": "D",
+        "level": 0.10131300240755081,
+        "swing_date": "2026-11-05",
+        "target": 0.06973399966955185,
+        "target_date": "2026-12-03",
+        "magnitude": 0.03157900273799896,
+        "expected_move": 0.027483001351356506,
+        "risk": 0.004096001386642456
+      },
+      {
+        "ticker": "ALGO-USD",
+        "tf": "D",
+        "level": 0.1097240000963211,
+        "swing_date": "2026-12-03",
+        "target": 0.09001299738883972,
+        "target_date": "2026-12-08",
+        "magnitude": 0.019711002707481384,
+        "expected_move": 0.007204003632068634,
+        "risk": 0.01250699907541275
       },
       {
         "ticker": "ARB-USD",
@@ -6367,10 +6393,10 @@
         "level": 0.10896000266075134,
         "swing_date": "2026-08-23",
         "target": 0.08351200073957443,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 0.02544800192117691,
-        "expected_move": 0.022216998040676117,
-        "risk": 0.0032310038805007935
+        "expected_move": 0.02006000280380249,
+        "risk": 0.00538799911737442
       },
       {
         "ticker": "CAKE-USD",
@@ -6380,8 +6406,8 @@
         "target": 1.1844840049743652,
         "target_date": "2026-12-06",
         "magnitude": 0.2955360412597656,
-        "expected_move": 0.1376650333404541,
-        "risk": 0.15787100791931152
+        "expected_move": 0.13451600074768066,
+        "risk": 0.16102004051208496
       },
       {
         "ticker": "CAKE-USD",
@@ -6391,30 +6417,30 @@
         "target": 1.1844840049743652,
         "target_date": "2026-12-06",
         "magnitude": 0.2946430444717407,
-        "expected_move": 0.1376650333404541,
-        "risk": 0.15697801113128662
+        "expected_move": 0.13451600074768066,
+        "risk": 0.16012704372406006
+      },
+      {
+        "ticker": "DOT-USD",
+        "tf": "D",
+        "level": 0.5364450216293335,
+        "swing_date": "2026-12-06",
+        "target": 0.5103480219841003,
+        "target_date": "2026-12-08",
+        "magnitude": 0.026096999645233154,
+        "expected_move": 0.014748990535736084,
+        "risk": 0.01134800910949707
       },
       {
         "ticker": "ENA-USD",
-        "tf": "W",
-        "level": 0.09816999733448029,
-        "swing_date": "2026-06-28",
-        "target": 0.07023800164461136,
-        "target_date": "2026-12-06",
-        "magnitude": 0.027931995689868927,
-        "expected_move": 0.01807200163602829,
-        "risk": 0.009859994053840637
-      },
-      {
-        "ticker": "ENA-USD",
-        "tf": "W",
-        "level": 0.09788999706506729,
-        "swing_date": "2026-08-09",
+        "tf": "D",
+        "level": 0.11072400212287903,
+        "swing_date": "2026-12-01",
         "target": 0.08025600016117096,
-        "target_date": "2026-12-06",
-        "magnitude": 0.017633996903896332,
-        "expected_move": 0.008054003119468689,
-        "risk": 0.009579993784427643
+        "target_date": "2026-12-08",
+        "magnitude": 0.03046800196170807,
+        "expected_move": 0.029340997338294983,
+        "risk": 0.001127004623413086
       },
       {
         "ticker": "ETHFI-USD",
@@ -6424,8 +6450,8 @@
         "target": 0.3118549883365631,
         "target_date": "2026-08-09",
         "magnitude": 0.0804000198841095,
-        "expected_move": 0.053182005882263184,
-        "risk": 0.027218014001846313
+        "expected_move": 0.05091202259063721,
+        "risk": 0.02948799729347229
       },
       {
         "ticker": "HBAR-USD",
@@ -6435,8 +6461,8 @@
         "target": 0.04035799950361252,
         "target_date": "2026-12-05",
         "magnitude": 0.013071998953819275,
-        "expected_move": 0.008701998740434647,
-        "risk": 0.004370000213384628
+        "expected_move": 0.0072220005095005035,
+        "risk": 0.005849998444318771
       },
       {
         "ticker": "HBAR-USD",
@@ -6446,8 +6472,8 @@
         "target": 0.04035799950361252,
         "target_date": "2026-12-06",
         "magnitude": 0.012223999947309494,
-        "expected_move": 0.008701998740434647,
-        "risk": 0.0035220012068748474
+        "expected_move": 0.0072220005095005035,
+        "risk": 0.0050019994378089905
       },
       {
         "ticker": "HYPE-USD",
@@ -6457,8 +6483,8 @@
         "target": 51.205013275146484,
         "target_date": "2026-10-25",
         "magnitude": 25.648548126220703,
-        "expected_move": 6.604328155517578,
-        "risk": 19.044219970703125
+        "expected_move": 8.078693389892578,
+        "risk": 17.569854736328125
       },
       {
         "ticker": "HYPE-USD",
@@ -6468,8 +6494,8 @@
         "target": 51.205013275146484,
         "target_date": "2026-11-15",
         "magnitude": 21.64113998413086,
-        "expected_move": 6.604328155517578,
-        "risk": 15.036811828613281
+        "expected_move": 8.078693389892578,
+        "risk": 13.562446594238281
       },
       {
         "ticker": "INJ-USD",
@@ -6479,8 +6505,8 @@
         "target": 3.9809629917144775,
         "target_date": "2026-09-13",
         "magnitude": 2.073146104812622,
-        "expected_move": 1.3162062168121338,
-        "risk": 0.7569398880004883
+        "expected_move": 1.0935099124908447,
+        "risk": 0.9796361923217773
       },
       {
         "ticker": "INJ-USD",
@@ -6490,8 +6516,8 @@
         "target": 3.9809629917144775,
         "target_date": "2026-08-30",
         "magnitude": 1.4935028553009033,
-        "expected_move": 1.3162062168121338,
-        "risk": 0.17729663848876953
+        "expected_move": 1.0935099124908447,
+        "risk": 0.3999929428100586
       },
       {
         "ticker": "KAS-USD",
@@ -6501,8 +6527,8 @@
         "target": 0.01976899988949299,
         "target_date": "2026-12-07",
         "magnitude": 0.007593000307679176,
-        "expected_move": 0.006773000583052635,
-        "risk": 0.0008199997246265411
+        "expected_move": 0.006953001022338867,
+        "risk": 0.0006399992853403091
       },
       {
         "ticker": "KAS-USD",
@@ -6512,8 +6538,8 @@
         "target": 0.01976899988949299,
         "target_date": "2026-12-07",
         "magnitude": 0.007107000797986984,
-        "expected_move": 0.006773000583052635,
-        "risk": 0.00033400021493434906
+        "expected_move": 0.006953001022338867,
+        "risk": 0.00015399977564811707
       },
       {
         "ticker": "LINK-USD",
@@ -6523,8 +6549,8 @@
         "target": 6.918377876281738,
         "target_date": "2026-12-06",
         "magnitude": 1.245915412902832,
-        "expected_move": 0.5065789222717285,
-        "risk": 0.7393364906311035
+        "expected_move": 0.3504772186279297,
+        "risk": 0.8954381942749023
       },
       {
         "ticker": "LIT-USD",
@@ -6532,10 +6558,10 @@
         "level": 1.9053759574890137,
         "swing_date": "2026-06-21",
         "target": 1.477046012878418,
-        "target_date": "2026-12-07",
+        "target_date": "2026-12-08",
         "magnitude": 0.4283299446105957,
-        "expected_move": 0.4078190326690674,
-        "risk": 0.02051091194152832
+        "expected_move": 0.37978994846343994,
+        "risk": 0.04853999614715576
       },
       {
         "ticker": "LUNC-USD",
@@ -6545,8 +6571,19 @@
         "target": 3.300000025774352e-05,
         "target_date": "2026-11-21",
         "magnitude": 1.1000000085914508e-05,
-        "expected_move": 5.999998393235728e-06,
-        "risk": 5.000001692678779e-06
+        "expected_move": 4.999998054699972e-06,
+        "risk": 6.000002031214535e-06
+      },
+      {
+        "ticker": "NEAR-USD",
+        "tf": "D",
+        "level": 3.0218350887298584,
+        "swing_date": "2026-12-06",
+        "target": 2.7218809127807617,
+        "target_date": "2026-12-08",
+        "magnitude": 0.2999541759490967,
+        "expected_move": 0.21262598037719727,
+        "risk": 0.08732819557189941
       },
       {
         "ticker": "NIGHT-USD",
@@ -6556,8 +6593,8 @@
         "target": 0.03549699857831001,
         "target_date": "2026-11-30",
         "magnitude": 0.016971003264188766,
-        "expected_move": 0.00939900055527687,
-        "risk": 0.007572002708911896
+        "expected_move": 0.00894400104880333,
+        "risk": 0.008027002215385437
       },
       {
         "ticker": "NIGHT-USD",
@@ -6567,8 +6604,8 @@
         "target": 0.03549699857831001,
         "target_date": "2026-12-06",
         "magnitude": 0.016971003264188766,
-        "expected_move": 0.00939900055527687,
-        "risk": 0.007572002708911896
+        "expected_move": 0.00894400104880333,
+        "risk": 0.008027002215385437
       },
       {
         "ticker": "NIGHT-USD",
@@ -6578,8 +6615,8 @@
         "target": 0.03549699857831001,
         "target_date": "2026-11-30",
         "magnitude": 0.016912002116441727,
-        "expected_move": 0.00939900055527687,
-        "risk": 0.007513001561164856
+        "expected_move": 0.00894400104880333,
+        "risk": 0.007968001067638397
       },
       {
         "ticker": "NIGHT-USD",
@@ -6589,8 +6626,8 @@
         "target": 0.03549699857831001,
         "target_date": "2026-11-30",
         "magnitude": 0.016599003225564957,
-        "expected_move": 0.00939900055527687,
-        "risk": 0.007200002670288086
+        "expected_move": 0.00894400104880333,
+        "risk": 0.007655002176761627
       },
       {
         "ticker": "NIGHT-USD",
@@ -6600,8 +6637,8 @@
         "target": 0.03549699857831001,
         "target_date": "2026-11-23",
         "magnitude": 0.015466000884771347,
-        "expected_move": 0.00939900055527687,
-        "risk": 0.006067000329494476
+        "expected_move": 0.00894400104880333,
+        "risk": 0.006521999835968018
       },
       {
         "ticker": "NIGHT-USD",
@@ -6611,8 +6648,8 @@
         "target": 0.03924499824643135,
         "target_date": "2026-11-23",
         "magnitude": 0.011623002588748932,
-        "expected_move": 0.005651000887155533,
-        "risk": 0.005972001701593399
+        "expected_move": 0.005196001380681992,
+        "risk": 0.00642700120806694
       },
       {
         "ticker": "NIGHT-USD",
@@ -6622,8 +6659,19 @@
         "target": 0.03924499824643135,
         "target_date": "2026-12-06",
         "magnitude": 0.011623002588748932,
-        "expected_move": 0.005651000887155533,
-        "risk": 0.005972001701593399
+        "expected_move": 0.005196001380681992,
+        "risk": 0.00642700120806694
+      },
+      {
+        "ticker": "NIGHT-USD",
+        "tf": "D",
+        "level": 0.04478900134563446,
+        "swing_date": "2026-10-16",
+        "target": 0.03549699857831001,
+        "target_date": "2026-11-04",
+        "magnitude": 0.009292002767324448,
+        "expected_move": 0.00894400104880333,
+        "risk": 0.00034800171852111816
       },
       {
         "ticker": "NIGHT-USD",
@@ -6633,8 +6681,8 @@
         "target": 0.037314001470804214,
         "target_date": "2026-11-17",
         "magnitude": 0.007631998509168625,
-        "expected_move": 0.007581997662782669,
-        "risk": 5.000084638595581e-05
+        "expected_move": 0.007126998156309128,
+        "risk": 0.0005050003528594971
       },
       {
         "ticker": "PYTH-USD",
@@ -6644,8 +6692,19 @@
         "target": 0.031091000884771347,
         "target_date": "2026-07-05",
         "magnitude": 0.010959997773170471,
-        "expected_move": 0.009674999862909317,
-        "risk": 0.0012849979102611542
+        "expected_move": 0.009725000709295273,
+        "risk": 0.0012349970638751984
+      },
+      {
+        "ticker": "SEI-USD",
+        "tf": "D",
+        "level": 0.03243099898099899,
+        "swing_date": "2026-12-06",
+        "target": 0.030269000679254532,
+        "target_date": "2026-12-08",
+        "magnitude": 0.002161998301744461,
+        "expected_move": 0.001026000827550888,
+        "risk": 0.001135997474193573
       },
       {
         "ticker": "SKY-USD",
@@ -6655,8 +6714,8 @@
         "target": 0.0371909998357296,
         "target_date": "2026-12-04",
         "magnitude": 0.007938001304864883,
-        "expected_move": 0.007690999656915665,
-        "risk": 0.00024700164794921875
+        "expected_move": 0.006772998720407486,
+        "risk": 0.0011650025844573975
       },
       {
         "ticker": "STRK-USD",
@@ -6666,8 +6725,8 @@
         "target": 0.024553000926971436,
         "target_date": "2026-12-06",
         "magnitude": 0.040859997272491455,
-        "expected_move": 0.028853997588157654,
-        "risk": 0.012005999684333801
+        "expected_move": 0.024335000663995743,
+        "risk": 0.016524996608495712
       },
       {
         "ticker": "UNI-USD",
@@ -6677,8 +6736,8 @@
         "target": 3.1747469902038574,
         "target_date": "2026-08-23",
         "magnitude": 1.378328800201416,
-        "expected_move": 0.7365140914916992,
-        "risk": 0.6418147087097168
+        "expected_move": 0.6804609298706055,
+        "risk": 0.6978678703308105
       },
       {
         "ticker": "XMR-USD",
@@ -6688,8 +6747,8 @@
         "target": 240.3742218017578,
         "target_date": "2026-12-06",
         "magnitude": 131.31651306152344,
-        "expected_move": 75.47065734863281,
-        "risk": 55.845855712890625
+        "expected_move": 105.73857116699219,
+        "risk": 25.57794189453125
       },
       {
         "ticker": "ZEC-USD",
@@ -6699,8 +6758,8 @@
         "target": 669.0458374023438,
         "target_date": "2026-12-03",
         "magnitude": 298.14361572265625,
-        "expected_move": 72.9317626953125,
-        "risk": 225.21185302734375
+        "expected_move": 99.4915771484375,
+        "risk": 198.65203857421875
       },
       {
         "ticker": "ZEC-USD",
@@ -6710,8 +6769,8 @@
         "target": 669.0458374023438,
         "target_date": "2026-12-05",
         "magnitude": 227.3380126953125,
-        "expected_move": 72.9317626953125,
-        "risk": 154.40625
+        "expected_move": 99.4915771484375,
+        "risk": 127.846435546875
       },
       {
         "ticker": "ZEC-USD",
@@ -6721,8 +6780,8 @@
         "target": 689.281005859375,
         "target_date": "2026-12-05",
         "magnitude": 190.31817626953125,
-        "expected_move": 52.69659423828125,
-        "risk": 137.62158203125
+        "expected_move": 79.25640869140625,
+        "risk": 111.061767578125
       },
       {
         "ticker": "ZEC-USD",
@@ -6732,231 +6791,116 @@
         "target": 681.6133422851562,
         "target_date": "2026-12-02",
         "magnitude": 100.6890869140625,
-        "expected_move": 60.3642578125,
-        "risk": 40.3248291015625
-      },
-      {
-        "ticker": "ZRO-USD",
-        "tf": "W",
-        "level": 0.9585599899291992,
-        "swing_date": "2026-08-02",
-        "target": 0.6503570079803467,
-        "target_date": "2026-12-06",
-        "magnitude": 0.30820298194885254,
-        "expected_move": 0.014587998390197754,
-        "risk": 0.2936149835586548
+        "expected_move": 86.924072265625,
+        "risk": 13.7650146484375
       }
     ]
   },
   "bf_reversals": [
     {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "short",
-      "patterns": [
-        "2-2 Rev"
-      ],
-      "entry": "reclaim",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 0.12269599735736847,
-      "swing_date": "2026-10-14",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07",
-      "close": 0.1109509989619255,
-      "bar_extreme": 0.12646999955177307,
-      "magnitude": 0.05296199768781662,
-      "expected_move": 0.04121699929237366,
-      "risk": 0.011744998395442963
-    },
-    {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "short",
-      "patterns": [
-        "2-2 Rev"
-      ],
-      "entry": "reclaim",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 0.12161099910736084,
-      "swing_date": "2026-10-16",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07",
-      "close": 0.1109509989619255,
-      "bar_extreme": 0.12646999955177307,
-      "magnitude": 0.05187699943780899,
-      "expected_move": 0.04121699929237366,
-      "risk": 0.010660000145435333
-    },
-    {
-      "ticker": "ALGO-USD",
-      "tf": "D",
-      "direction": "short",
-      "patterns": [
-        "2-2 Rev"
-      ],
-      "entry": "reclaim",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 0.11646199971437454,
-      "swing_date": "2026-10-21",
-      "target": 0.06973399966955185,
-      "target_date": "2026-12-07",
-      "close": 0.1109509989619255,
-      "bar_extreme": 0.12646999955177307,
-      "magnitude": 0.04672800004482269,
-      "expected_move": 0.04121699929237366,
-      "risk": 0.005511000752449036
-    },
-    {
-      "ticker": "INJ-USD",
-      "tf": "D",
-      "direction": "long",
-      "patterns": [
-        "Hammer"
-      ],
-      "entry": "retest",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 5.176271915435791,
-      "swing_date": "2026-09-16",
-      "target": 9.373872756958008,
-      "target_date": "2026-12-06",
-      "close": 5.297169208526611,
-      "bar_extreme": 5.159999847412109,
-      "magnitude": 4.197600841522217,
-      "expected_move": 4.0767035484313965,
-      "risk": 0.12089729309082031
-    },
-    {
-      "ticker": "INJ-USD",
+      "ticker": "BSV-USD",
       "tf": "W",
       "direction": "long",
       "patterns": [
-        "Hammer"
+        "2-2 Rev"
+      ],
+      "entry": "reclaim",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 15.502182006835938,
+      "swing_date": "2026-09-20",
+      "target": 24.383825302124023,
+      "target_date": "2026-12-08",
+      "close": 15.620381355285645,
+      "bar_extreme": 13.429762840270996,
+      "magnitude": 8.881643295288086,
+      "expected_move": 8.763443946838379,
+      "risk": 0.11819934844970703
+    },
+    {
+      "ticker": "DOT-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "Failed 2",
+        "Shooter",
+        "Pin Bar"
+      ],
+      "entry": "reclaim",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.5364450216293335,
+      "swing_date": "2026-12-06",
+      "target": 0.5103480219841003,
+      "target_date": "2026-12-08",
+      "close": 0.5250970125198364,
+      "bar_extreme": 0.5438039898872375,
+      "magnitude": 0.026096999645233154,
+      "expected_move": 0.014748990535736084,
+      "risk": 0.01134800910949707
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "D",
+      "direction": "long",
+      "patterns": [
+        "1-3"
       ],
       "entry": "retest",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "bars_ago": 0,
-      "level": 5.176271915435791,
-      "swing_date": "2026-09-20",
-      "target": 9.373872756958008,
+      "level": 0.09027200192213058,
+      "swing_date": "2026-11-21",
+      "target": 0.11492700129747391,
       "target_date": "2026-12-06",
-      "close": 5.297169208526611,
-      "bar_extreme": 5.159999847412109,
-      "magnitude": 4.197600841522217,
-      "expected_move": 4.0767035484313965,
-      "risk": 0.12089729309082031
+      "close": 0.10959699749946594,
+      "bar_extreme": 0.08786100149154663,
+      "magnitude": 0.024654999375343323,
+      "expected_move": 0.005330003798007965,
+      "risk": 0.019324995577335358
+    },
+    {
+      "ticker": "ENA-USD",
+      "tf": "W",
+      "direction": "long",
+      "patterns": [
+        "2-2 Rev"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.09027200192213058,
+      "swing_date": "2026-11-22",
+      "target": 0.11492700129747391,
+      "target_date": "2026-12-06",
+      "close": 0.10959699749946594,
+      "bar_extreme": 0.08786100149154663,
+      "magnitude": 0.024654999375343323,
+      "expected_move": 0.005330003798007965,
+      "risk": 0.019324995577335358
     },
     {
       "ticker": "KAS-USD",
       "tf": "M",
       "direction": "long",
       "patterns": [
-        "Failed 2",
-        "Hammer",
-        "Pin Bar"
+        "Failed 2"
       ],
       "entry": "retest",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "bars_ago": 0,
       "level": 0.025036999955773354,
       "swing_date": "2026-08-31",
       "target": 0.04997500032186508,
       "target_date": "2026-11-30",
-      "close": 0.026542000472545624,
+      "close": 0.026722000911831856,
       "bar_extreme": 0.01976899988949299,
       "magnitude": 0.024938000366091728,
-      "expected_move": 0.023432999849319458,
-      "risk": 0.0015050005167722702
+      "expected_move": 0.023252999410033226,
+      "risk": 0.0016850009560585022
     },
     {
       "ticker": "KAS-USD",
-      "tf": "D",
-      "direction": "short",
-      "patterns": [
-        "Shooter"
-      ],
-      "entry": "reclaim",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 0.027362000197172165,
-      "swing_date": "2026-11-27",
-      "target": 0.01976899988949299,
-      "target_date": "2026-12-07",
-      "close": 0.026542000472545624,
-      "bar_extreme": 0.02793700061738491,
-      "magnitude": 0.007593000307679176,
-      "expected_move": 0.006773000583052635,
-      "risk": 0.0008199997246265411
-    },
-    {
-      "ticker": "KAS-USD",
-      "tf": "D",
-      "direction": "short",
-      "patterns": [
-        "Shooter"
-      ],
-      "entry": "reclaim",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 0.026876000687479973,
-      "swing_date": "2026-12-01",
-      "target": 0.01976899988949299,
-      "target_date": "2026-12-07",
-      "close": 0.026542000472545624,
-      "bar_extreme": 0.02793700061738491,
-      "magnitude": 0.007107000797986984,
-      "expected_move": 0.006773000583052635,
-      "risk": 0.00033400021493434906
-    },
-    {
-      "ticker": "NEAR-USD",
-      "tf": "D",
-      "direction": "long",
-      "patterns": [
-        "Failed 2",
-        "Hammer",
-        "Pin Bar"
-      ],
-      "entry": "retest",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 2.7139101028442383,
-      "swing_date": "2026-11-25",
-      "target": 3.550110101699829,
-      "target_date": "2026-12-05",
-      "close": 2.9369099140167236,
-      "bar_extreme": 2.7218809127807617,
-      "magnitude": 0.8361999988555908,
-      "expected_move": 0.6132001876831055,
-      "risk": 0.22299981117248535
-    },
-    {
-      "ticker": "NEAR-USD",
-      "tf": "D",
-      "direction": "long",
-      "patterns": [
-        "Failed 2",
-        "Hammer",
-        "Pin Bar"
-      ],
-      "entry": "retest",
-      "date": "2026-12-07",
-      "bars_ago": 0,
-      "level": 2.8565990924835205,
-      "swing_date": "2026-11-29",
-      "target": 3.550110101699829,
-      "target_date": "2026-12-04",
-      "close": 2.9369099140167236,
-      "bar_extreme": 2.7218809127807617,
-      "magnitude": 0.6935110092163086,
-      "expected_move": 0.6132001876831055,
-      "risk": 0.08031082153320312
-    },
-    {
-      "ticker": "NIGHT-USD",
       "tf": "D",
       "direction": "short",
       "patterns": [
@@ -6965,40 +6909,162 @@
         "Pin Bar"
       ],
       "entry": "retest",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "bars_ago": 0,
-      "level": 0.04494599997997284,
-      "swing_date": "2026-11-04",
-      "target": 0.037314001470804214,
-      "target_date": "2026-11-17",
-      "close": 0.044895999133586884,
-      "bar_extreme": 0.04687799885869026,
-      "magnitude": 0.007631998509168625,
-      "expected_move": 0.007581997662782669,
-      "risk": 5.000084638595581e-05
+      "level": 0.027362000197172165,
+      "swing_date": "2026-11-27",
+      "target": 0.01976899988949299,
+      "target_date": "2026-12-07",
+      "close": 0.026722000911831856,
+      "bar_extreme": 0.029200000688433647,
+      "magnitude": 0.007593000307679176,
+      "expected_move": 0.006953001022338867,
+      "risk": 0.0006399992853403091
     },
     {
-      "ticker": "NIGHT-USD",
+      "ticker": "KAS-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "Failed 2",
+        "Shooter",
+        "Pin Bar"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.026876000687479973,
+      "swing_date": "2026-12-01",
+      "target": 0.01976899988949299,
+      "target_date": "2026-12-07",
+      "close": 0.026722000911831856,
+      "bar_extreme": 0.029200000688433647,
+      "magnitude": 0.007107000797986984,
+      "expected_move": 0.006953001022338867,
+      "risk": 0.00015399977564811707
+    },
+    {
+      "ticker": "NEAR-USD",
       "tf": "D",
       "direction": "long",
       "patterns": [
         "2-2 Rev"
       ],
       "entry": "retest",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "bars_ago": 0,
-      "level": 0.0447550006210804,
-      "swing_date": "2026-12-03",
-      "target": 0.05121399834752083,
-      "target_date": "2026-12-06",
-      "close": 0.044895999133586884,
-      "bar_extreme": 0.04475799947977066,
-      "magnitude": 0.00645899772644043,
-      "expected_move": 0.006317999213933945,
-      "risk": 0.00014099851250648499
+      "level": 2.8565990924835205,
+      "swing_date": "2026-11-29",
+      "target": 3.550110101699829,
+      "target_date": "2026-12-04",
+      "close": 2.934506893157959,
+      "bar_extreme": 2.882314920425415,
+      "magnitude": 0.6935110092163086,
+      "expected_move": 0.6156032085418701,
+      "risk": 0.07790780067443848
     },
     {
-      "ticker": "SKY-USD",
+      "ticker": "NEAR-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "Failed 2"
+      ],
+      "entry": "reclaim",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 3.0218350887298584,
+      "swing_date": "2026-12-06",
+      "target": 2.7218809127807617,
+      "target_date": "2026-12-08",
+      "close": 2.934506893157959,
+      "bar_extreme": 3.0344059467315674,
+      "magnitude": 0.2999541759490967,
+      "expected_move": 0.21262598037719727,
+      "risk": 0.08732819557189941
+    },
+    {
+      "ticker": "NIGHT-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "2-2 Rev"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.04478900134563446,
+      "swing_date": "2026-10-16",
+      "target": 0.03549699857831001,
+      "target_date": "2026-11-04",
+      "close": 0.04444099962711334,
+      "bar_extreme": 0.045093998312950134,
+      "magnitude": 0.009292002767324448,
+      "expected_move": 0.00894400104880333,
+      "risk": 0.00034800171852111816
+    },
+    {
+      "ticker": "NIGHT-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "2-2 Rev"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.04494599997997284,
+      "swing_date": "2026-11-04",
+      "target": 0.037314001470804214,
+      "target_date": "2026-11-17",
+      "close": 0.04444099962711334,
+      "bar_extreme": 0.045093998312950134,
+      "magnitude": 0.007631998509168625,
+      "expected_move": 0.007126998156309128,
+      "risk": 0.0005050003528594971
+    },
+    {
+      "ticker": "PUMP-USD",
+      "tf": "D",
+      "direction": "long",
+      "patterns": [
+        "3 Bar"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.00228899996727705,
+      "swing_date": "2026-11-25",
+      "target": 0.0029990000184625387,
+      "target_date": "2026-12-06",
+      "close": 0.0023719999007880688,
+      "bar_extreme": 0.002305000089108944,
+      "magnitude": 0.0007100000511854887,
+      "expected_move": 0.00062700011767447,
+      "risk": 8.299993351101875e-05
+    },
+    {
+      "ticker": "RAY-USD",
+      "tf": "D",
+      "direction": "long",
+      "patterns": [
+        "Failed 2"
+      ],
+      "entry": "retest",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 1.170644998550415,
+      "swing_date": "2026-11-25",
+      "target": 1.3917800188064575,
+      "target_date": "2026-12-06",
+      "close": 1.1924560070037842,
+      "bar_extreme": 1.1801060438156128,
+      "magnitude": 0.22113502025604248,
+      "expected_move": 0.19932401180267334,
+      "risk": 0.02181100845336914
+    },
+    {
+      "ticker": "SEI-USD",
       "tf": "D",
       "direction": "short",
       "patterns": [
@@ -7006,39 +7072,58 @@
         "Shooter",
         "Pin Bar"
       ],
+      "entry": "reclaim",
+      "date": "2026-12-08",
+      "bars_ago": 0,
+      "level": 0.03243099898099899,
+      "swing_date": "2026-12-06",
+      "target": 0.030269000679254532,
+      "target_date": "2026-12-08",
+      "close": 0.03129500150680542,
+      "bar_extreme": 0.03256100043654442,
+      "magnitude": 0.002161998301744461,
+      "expected_move": 0.001026000827550888,
+      "risk": 0.001135997474193573
+    },
+    {
+      "ticker": "SKY-USD",
+      "tf": "D",
+      "direction": "short",
+      "patterns": [
+        "2-2 Rev"
+      ],
       "entry": "retest",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "bars_ago": 0,
       "level": 0.04512900114059448,
       "swing_date": "2026-11-23",
       "target": 0.0371909998357296,
       "target_date": "2026-12-04",
-      "close": 0.044881999492645264,
-      "bar_extreme": 0.046783000230789185,
+      "close": 0.043963998556137085,
+      "bar_extreme": 0.04552699998021126,
       "magnitude": 0.007938001304864883,
-      "expected_move": 0.007690999656915665,
-      "risk": 0.00024700164794921875
+      "expected_move": 0.006772998720407486,
+      "risk": 0.0011650025844573975
     },
     {
-      "ticker": "STRK-USD",
+      "ticker": "XDC-USD",
       "tf": "D",
-      "direction": "short",
+      "direction": "long",
       "patterns": [
-        "2-2 Rev",
-        "Shooter"
+        "3 Bar"
       ],
-      "entry": "retest",
-      "date": "2026-12-07",
+      "entry": "reclaim",
+      "date": "2026-12-08",
       "bars_ago": 0,
-      "level": 0.06541299819946289,
-      "swing_date": "2026-10-21",
-      "target": 0.024553000926971436,
-      "target_date": "2026-12-06",
-      "close": 0.05340699851512909,
-      "bar_extreme": 0.06796299666166306,
-      "magnitude": 0.040859997272491455,
-      "expected_move": 0.028853997588157654,
-      "risk": 0.012005999684333801
+      "level": 0.02469399943947792,
+      "swing_date": "2026-11-30",
+      "target": 0.027511000633239746,
+      "target_date": "2026-12-08",
+      "close": 0.02533699944615364,
+      "bar_extreme": 0.024108000099658966,
+      "magnitude": 0.0028170011937618256,
+      "expected_move": 0.0021740011870861053,
+      "risk": 0.0006430000066757202
     }
   ],
   "sector_rotation": null,
