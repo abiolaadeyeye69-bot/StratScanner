@@ -27,7 +27,8 @@ def test_window_metrics_counts_and_windows_nest():
     assert m7["contracts"] < m14["contracts"] < m30["contracts"]
     assert m7["contracts_missing_oi"] == 1
     assert m7["atm_contracts"] == 7 and m7["contracts_oi_ge_500"] == 2   # 100-strike C and P; the blank-OI row does not count
-    assert m7["quotes_usable_pct"] == 86   # 6 of 7 near-the-money rows have a two-sided quote
+    # spread uses only the +/-2% band: the 100-strike rows (3 incl. the blank one), all with a usable quote except the blank
+    assert m7["spread_contracts"] == 2 and m7["quotes_usable_pct"] == 67
     assert m7["atm_median_spread_pct"] == 9.5
 
 

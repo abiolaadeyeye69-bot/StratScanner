@@ -39,7 +39,9 @@ from config import ScannerConfig
 from gex import RawContract, _finite, compute_gex_from_contracts
 
 WINDOWS = (7, 14, 30)
-ATM_BAND = 0.05           # near-the-money = strike within +/-5% of spot
+ATM_BAND = 0.05           # near-the-money (OI / volume counts) = strike within +/-5% of spot
+SPREAD_BAND = 0.02        # spread is measured only within +/-2% of spot ...
+SPREAD_MIN_MID = 0.50     # ... and only on contracts worth at least $0.50 (a 1-cent gap on a 5-cent option is not illiquidity)
 MIN_OI_REPORT = (100, 500)
 
 
@@ -105,11 +107,11 @@ def window_metrics(rows: list[dict], spot: float, w: int) -> dict:
     oi = [r["oi"] for r in sub if r["oi"] is not None]
     vol = [r["vol"] for r in sub if r["vol"] is not None]
     spreads = []
-    for r in atm:
+    near = [r for r in sub if abs(r["strike"] - spot) <= SPREAD_BAND * spot + 1e-9]
+    for r in near:
         b, a = r["bid"], r["ask"]
-        if b is not None and a is not None and b > 0 and a >= b:
-            mid = (a + b) / 2
-            spreads.append((a - b) / mid)
+        if b is not None and a is not None and b > 0 and a >= b and (a + b) / 2 >= SPREAD_MIN_MID:
+            spreads.append((a - b) / ((a + b) / 2))
     oi_tot, vol_tot = sum(oi), sum(vol)
     top = sorted((r for r in sub if r["vol"]), key=lambda r: r["vol"], reverse=True)[:3]
     out = {
@@ -127,7 +129,8 @@ def window_metrics(rows: list[dict], spot: float, w: int) -> dict:
         "contracts_oi_ge_100": sum(1 for r in atm if (r["oi"] or 0) >= 100),
         "contracts_oi_ge_500": sum(1 for r in atm if (r["oi"] or 0) >= 500),
         "atm_median_spread_pct": round(100 * statistics.median(spreads), 1) if spreads else None,
-        "quotes_usable_pct": round(100 * len(spreads) / len(atm)) if atm else None,
+        "spread_contracts": len(spreads),
+        "quotes_usable_pct": round(100 * len(spreads) / len(near)) if near else None,
         "top_by_volume": [{k: r[k] for k in ("exp", "side", "strike", "vol", "oi", "bid", "ask")} for r in top],
     }
     return out
