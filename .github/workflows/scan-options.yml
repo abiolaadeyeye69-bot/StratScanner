@@ -1,0 +1,74 @@
+name: Options Liquidity + GEX Scan
+
+# Yahoo option chains (open interest, volume, quotes, modelled GEX) for every
+# ticker in results/latest.json, in three windows: <=7, <=14, <=30 days to
+# expiry. Feeds the dashboard's Options/GEX tab. Data is Yahoo's unofficial
+# endpoint (no key); see gex.py for the caveats.
+#
+# 22:50 UTC is after the nightly scan (21:00) and the Targets scan (21:40), in
+# both EDT and EST. Also runs on a push to the test branch, or by hand. A
+# change to .github/options-run-trigger.txt on that branch re-runs it.
+
+on:
+  schedule:
+    - cron: "50 22 * * 1-5"
+  push:
+    branches: [feature/options-chain-probe]
+    paths:
+      - options_scan.py
+      - gex.py
+      - .github/workflows/scan-options.yml
+      - .github/options-run-trigger.txt
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Never let two result-publishing runs push at the same time.
+concurrency:
+  group: results-publish
+  cancel-in-progress: false
+
+jobs:
+  options:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Offline tests
+        run: python -m pytest test_gex.py tests/test_options_scan.py -q
+      - name: Run options scan
+        # Exits non-zero (and publishes nothing) if Yahoo mostly failed.
+        run: python options_scan.py
+      - name: Upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: options-${{ github.run_id }}
+          path: results/latest_options.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Publish latest options result for the dashboard
+        # success() on purpose: a failed scan leaves the previous good file live.
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add results/latest_options.json
+          if git diff --cached --quiet; then
+            echo "No change."
+            exit 0
+          fi
+          git commit -m "Update latest options scan results [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1

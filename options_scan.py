@@ -1,5 +1,5 @@
 """
-Options liquidity probe (Yahoo Finance option chains).
+Nightly options liquidity + GEX feed (Yahoo Finance option chains).
 
 Question this answers: for the tickers that match the trading rule today
 (daily broadening-formation reversal on the latest bar, with D/W/M
@@ -7,8 +7,10 @@ continuity in the reversal's direction), is there enough open interest,
 volume and a tight enough bid/ask spread to get in and out of an option, and
 how often does Yahoo actually deliver the data from GitHub's servers?
 
-It is a measurement run, not the production feed. It writes
-results/options_probe.json and prints a summary. Nothing else reads it yet.
+Output: results/latest_options.json, read by the dashboard's Options/GEX tab
+for whichever tickers the user has picked. Every scanned ticker is attempted
+(rule-matching names first) so any pick has data; a time budget protects the
+run, and tickers not reached are marked not_run.
 
 Epistemic notes
 ---------------
@@ -63,6 +65,30 @@ def pick_tickers(scan: dict, extra: list[str], cap: int) -> dict[str, str]:
     out = dict(sorted(chosen.items())[:cap])
     for t in extra:
         out.setdefault(t, "reference")
+    return out
+
+
+def build_universe(scan: dict, extra: list[str]) -> dict[str, dict]:
+    """Every scanned ticker, ordered so the most relevant are fetched first.
+
+    tier 1 = matches the trading rule (daily BF reversal on the latest bar,
+             D/W/M continuity in its direction), tier 2 = any daily BF
+             reversal on the latest bar, tier 3 = everything else scanned.
+    Reference ETFs (extra) go first as tier 0.
+    """
+    panels = scan.get("panels", {})
+    rule = pick_tickers(scan, [], 10**6)
+    daily_rev = {r["ticker"] for r in scan.get("bf_reversals", [])
+                 if r.get("tf") == "D" and r.get("bars_ago") == 0}
+    out: dict[str, dict] = {}
+    for t in extra:
+        out[t] = {"tier": 0, "direction": "reference"}
+    for t in sorted(rule):
+        out.setdefault(t, {"tier": 1, "direction": rule[t]})
+    for t in sorted(daily_rev):
+        out.setdefault(t, {"tier": 2, "direction": None})
+    for t in sorted(panels):
+        out.setdefault(t, {"tier": 3, "direction": None})
     return out
 
 
@@ -159,25 +185,25 @@ def window_gex(rows: list[dict], ticker: str, spot: float, as_of: date, w: int, 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--scan", default="results/latest.json")
-    ap.add_argument("--out", default="results/options_probe.json")
-    ap.add_argument("--max-tickers", type=int, default=120)
+    ap.add_argument("--out", default="results/latest_options.json")
+    ap.add_argument("--max-tickers", type=int, default=3000)
     ap.add_argument("--max-dte", type=int, default=30)
     ap.add_argument("--sleep", type=float, default=0.4)
     ap.add_argument("--extra", default="SPY,QQQ,IWM,DIA", help="reference tickers always included")
-    ap.add_argument("--budget-min", type=float, default=35, help="stop starting new tickers after this many minutes")
+    ap.add_argument("--budget-min", type=float, default=40, help="stop starting new tickers after this many minutes")
     args = ap.parse_args()
 
     scan = json.load(open(args.scan))
     panels = scan.get("panels", {})
     extra = [t for t in args.extra.split(",") if t]
-    tickers = pick_tickers(scan, extra, args.max_tickers)
+    tickers = dict(list(build_universe(scan, extra).items())[: args.max_tickers])
     as_of = datetime.now(ZoneInfo("America/New_York")).date()
     config = ScannerConfig()
     started = time.time()
     results: dict[str, dict] = {}
     print(f"scan_date={scan.get('scan_date')} as_of={as_of} tickers={len(tickers)}", flush=True)
 
-    for i, (t, direction) in enumerate(tickers.items(), 1):
+    for i, (t, info) in enumerate(tickers.items(), 1):
         if (time.time() - started) / 60 > args.budget_min:
             results[t] = {"status": "not_run", "reason": "time budget reached"}
             continue
@@ -188,7 +214,7 @@ def main() -> int:
         t0 = time.time()
         try:
             rows, meta = fetch_rows(t, as_of, args.max_dte, args.sleep)
-            entry = {"status": "ok", "direction": direction, "spot": spot, "seconds": round(time.time() - t0, 1), **meta,
+            entry = {"status": "ok", "tier": info["tier"], "direction": info["direction"], "spot": spot, "seconds": round(time.time() - t0, 1), **meta,
                      "windows": {}}
             for w in WINDOWS:
                 m = window_metrics(rows, spot, w)
@@ -209,15 +235,24 @@ def main() -> int:
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "scan_date": scan.get("scan_date"),
         "as_of_et": as_of.isoformat(),
+        "run_et": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"),
+        "note": "Open interest is the prior session's. Volume is today's. Bid/ask are as of run_et and are unreliable outside "
+                "market hours. GEX is modelled (Black-Scholes gamma, dealer sign assumed), not observed positioning.",
         "elapsed_min": round((time.time() - started) / 60, 1),
         "status_counts": statuses,
         "tickers": results,
     }
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    json.dump(out, open(args.out, "w"), indent=1)
+    json.dump(out, open(args.out, "w"), separators=(",", ":"))
     print("status_counts:", statuses, "elapsed_min:", out["elapsed_min"], flush=True)
-    # Non-zero only if nothing at all came back, so a total Yahoo block is loud.
-    return 0 if statuses.get("ok") else 1
+    # Fail (and publish nothing) if Yahoo mostly failed: a thin file must not
+    # replace the last good one. no_options/skipped/not_run are not failures.
+    good = statuses.get("ok", 0)
+    bad = statuses.get("error", 0) + statuses.get("rate_limited", 0)
+    if good < 30 or (good + bad and good / (good + bad) < 0.7):
+        print(f"FAIL: only {good} ok vs {bad} failed; not publishing", flush=True)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

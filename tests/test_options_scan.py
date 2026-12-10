@@ -1,11 +1,11 @@
-"""Offline tests for options_probe.py (no network, no yfinance)."""
+"""Offline tests for options_scan.py (no network, no yfinance)."""
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import options_probe as op  # noqa: E402
+import options_scan as op  # noqa: E402
 
 
 def _rows():
@@ -53,3 +53,18 @@ def test_pick_tickers_requires_full_continuity_and_latest_daily_bar():
         ],
     }
     assert op.pick_tickers(scan, ["SPY"], 50) == {"DN": "short", "UP": "long", "SPY": "reference"}
+
+
+def test_build_universe_orders_rule_names_first_and_covers_everything_scanned():
+    scan = {
+        "panels": {"UP": {"fd": {"D": "u", "W": "u", "M": "u"}}, "REV": {"fd": {"D": "u", "W": "d", "M": "u"}},
+                   "OTHER": {"fd": {}}, "SPY": {"fd": {}}},
+        "bf_reversals": [
+            {"ticker": "UP", "tf": "D", "bars_ago": 0, "direction": "long"},
+            {"ticker": "REV", "tf": "D", "bars_ago": 0, "direction": "long"},
+        ],
+    }
+    u = op.build_universe(scan, ["SPY"])
+    assert list(u) == ["SPY", "UP", "REV", "OTHER"]
+    assert [v["tier"] for v in u.values()] == [0, 1, 2, 3]
+    assert u["UP"]["direction"] == "long"
