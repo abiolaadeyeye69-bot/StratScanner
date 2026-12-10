@@ -24,6 +24,7 @@ from gex import (
     compute_gex_from_contracts,
     compute_gex_summary,
     _find_zero_gamma,
+    _contracts_from_records,
 )
 
 
@@ -205,3 +206,34 @@ def test_compute_gex_summary_one_ticker_failure_does_not_abort_others(monkeypatc
     assert by_ticker["SPY"].error is None
     assert by_ticker["QQQ"].error is not None
     assert "QQQ" in summary.skipped_tickers
+
+
+# =========================================================================
+# YAHOO ROW PARSING (NaN handling)
+# =========================================================================
+
+
+def test_blank_open_interest_row_is_skipped_not_fatal():
+    """Regression: 2026-09 to 2026-12 scans lost SPY/QQQ/DIA/IWM on most days
+    because ONE contract with NaN openInterest raised in int(NaN) and
+    discarded the whole ticker's chain."""
+    nan = float("nan")
+    rows = [
+        {"strike": 500.0, "openInterest": 120, "impliedVolatility": 0.2},
+        {"strike": 505.0, "openInterest": nan, "impliedVolatility": 0.2},
+        {"strike": 510.0, "openInterest": 80, "impliedVolatility": nan},
+        {"strike": nan, "openInterest": 80, "impliedVolatility": 0.2},
+        {"strike": 515.0, "openInterest": 0, "impliedVolatility": 0.2},
+        {"strike": 520.0, "openInterest": None, "impliedVolatility": 0.2},
+        {"strike": 525.0, "openInterest": 40, "impliedVolatility": 0.3},
+    ]
+    out = _contracts_from_records(date(2026, 12, 18), True, rows)
+    assert [c.strike for c in out] == [500.0, 525.0]
+    assert [c.open_interest for c in out] == [120, 40]
+    assert all(isinstance(c.open_interest, int) for c in out)
+
+
+def test_all_rows_blank_returns_empty_list():
+    nan = float("nan")
+    rows = [{"strike": 1.0, "openInterest": nan, "impliedVolatility": nan}]
+    assert _contracts_from_records(date(2026, 12, 18), False, rows) == []
