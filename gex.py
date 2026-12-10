@@ -200,6 +200,39 @@ class RawContract:
     implied_vol: float
 
 
+def _finite(x) -> Optional[float]:
+    """float(x) if it is a real, finite number, else None.
+
+    Yahoo returns NaN for fields it has no value for (openInterest in
+    particular). NaN slips past `x <= 0` checks (every comparison with NaN
+    is False), so int(NaN) used to raise and one blank contract discarded
+    the whole ticker's chain.
+    """
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if v == v and v not in (float("inf"), float("-inf")) else None
+
+
+def _contracts_from_records(exp_date: date, is_call: bool,
+                             records: list[dict]) -> list[RawContract]:
+    """Turn one expiry's call or put rows into RawContracts, silently
+    dropping any row with a missing/NaN strike, open interest or IV."""
+    out: list[RawContract] = []
+    for row in records:
+        oi = _finite(row.get("openInterest"))
+        iv = _finite(row.get("impliedVolatility"))
+        strike = _finite(row.get("strike"))
+        if oi is None or iv is None or strike is None:
+            continue
+        if oi <= 0 or iv <= 0:
+            continue   # no position or no usable vol quote
+        out.append(RawContract(expiry=exp_date, strike=strike, is_call=is_call,
+                                open_interest=int(oi), implied_vol=iv))
+    return out
+
+
 def fetch_raw_chain(ticker: str, as_of_date: date, max_expiry_days: int,
                      sleep_between_calls: float = 0.4) -> list[RawContract]:
     """Pull open interest + implied vol for every contract within
@@ -229,19 +262,8 @@ def fetch_raw_chain(ticker: str, as_of_date: date, max_expiry_days: int,
 
         chain = tk.option_chain(exp_str)
         for is_call, df in ((True, chain.calls), (False, chain.puts)):
-            for _, row in df.iterrows():
-                oi = row.get("openInterest")
-                iv = row.get("impliedVolatility")
-                strike = row.get("strike")
-                if oi is None or iv is None or strike is None:
-                    continue
-                if oi <= 0 or iv <= 0:
-                    continue   # no position or no usable vol quote
-                contracts.append(RawContract(
-                    expiry=exp_date, strike=float(strike),
-                    is_call=is_call, open_interest=int(oi),
-                    implied_vol=float(iv),
-                ))
+            contracts.extend(_contracts_from_records(
+                exp_date, is_call, df.to_dict("records")))
 
         if sleep_between_calls:
             time.sleep(sleep_between_calls)   # light rate-limit courtesy
