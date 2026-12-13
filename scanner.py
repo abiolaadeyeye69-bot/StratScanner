@@ -17,6 +17,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import logging
+import math
 import os
 import sys
 import time
@@ -472,12 +473,44 @@ def round_crypto_price(x: float) -> float:
     return float(f"{x:.6g}")
 
 
+def liquidity_stats(bars: list, dollar_volume_fn: Callable,
+                    atr_len: int = 14, dvol_len: int = 20) -> dict:
+    """Daily ATR (Wilder) and average dollar volume for a ticker's panel.
+
+    ATR % is volatility relative to price; average dollar volume is the
+    liquidity measure (same idea as the universe ranking). A key is left
+    out when there is not enough history, rather than published as 0.
+    """
+    out: dict = {}
+    if len(bars) > atr_len:
+        trs = [max(b.high - b.low, abs(b.high - a.close), abs(b.low - a.close))
+               for a, b in zip(bars, bars[1:])]
+        atr = sum(trs[:atr_len]) / atr_len
+        for tr in trs[atr_len:]:
+            atr = (atr * (atr_len - 1) + tr) / atr_len
+        last = bars[-1].close
+        if last > 0 and math.isfinite(atr):
+            out["atr"] = float(f"{atr:.4g}")
+            out["atrp"] = round(atr / last * 100, 2)
+    recent = bars[-dvol_len:]
+    if recent:
+        dvol = sum(dollar_volume_fn(b) for b in recent) / len(recent)
+        if math.isfinite(dvol) and dvol > 0:
+            out["adv"] = round(dvol)
+    return out
+
+
+def stock_dollar_volume(bar) -> float:
+    return bar.close * bar.volume
+
+
 def scan_universe(
     universe: list[str],
     get_bars: Callable[[str], list],
     config: ScannerConfig,
     market_tickers: set[str],
     price_fn: Callable[[float], float] = _round_stock_price,
+    dollar_volume_fn: Callable = stock_dollar_volume,
 ) -> UniverseScan:
     """Run STRAT + SFP + BF over every ticker in `universe`.
 
@@ -536,6 +569,7 @@ def scan_universe(
                         )
                 elif daily_bars:
                     panel_entry["lc"] = price_fn(daily_bars[-1].close)
+                panel_entry.update(liquidity_stats(daily_bars, dollar_volume_fn))
                 all_panels[ticker] = panel_entry
 
             # Breadth: above/below today's open
@@ -1009,6 +1043,8 @@ def run_crypto_scan(
         universe, dm.get_ticker_bars, cfg,
         market_tickers=set(cfg.crypto_market_tickers),
         price_fn=round_crypto_price,
+        # Yahoo crypto volume is already in USD (see crypto_data.py).
+        dollar_volume_fn=lambda b: b.volume,
     )
     scan_results = scanned.scan_results
     sfp_results = scanned.sfp_results
