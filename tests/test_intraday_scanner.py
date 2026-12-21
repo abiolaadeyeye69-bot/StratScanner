@@ -78,3 +78,121 @@ def test_alert_warns_when_index_missing():
                             "latest_bar": datetime(2026, 11, 13, 10, 30, tzinfo=ET),
                             "scan_time": datetime(2026, 11, 13, 11, 2, tzinfo=ET)})[0]
     assert "No data for QQQ" in msg and "3 of 4" in msg
+
+
+# ---------------------------------------------------------------------------
+# Extra simultaneous-break groups (TECH, DOW & SECTORS)
+# ---------------------------------------------------------------------------
+from datetime import timedelta
+
+
+def _series(kind, base=100.0, n=6, start=(9, 30)):
+    """Synthetic 30-min bars ending on a clean bar. kind: 'f2d' (failed 2 down,
+    bullish), 'up' (rising 2u), or 'flat' (no pattern: alternating 3-bar swings)."""
+    t0 = datetime(2026, 11, 16, *start, tzinfo=ET)
+    bars = []
+    for i in range(n):
+        ts = t0 + timedelta(minutes=30 * i)
+        if kind == "up":
+            o, h, lo, c = base + i, base + i + 1.2, base + i - 0.2, base + i + 1.0
+        elif kind == "f2d":
+            if i < n - 1:       # wide-ish prior bars
+                o, h, lo, c = base, base + 2, base - 2, base + 1
+            else:               # breaks prior low, closes back inside prior range
+                o, h, lo, c = base + 1, base + 1.5, base - 2.5, base + 0.5
+        else:
+            o, h, lo, c = base, base + (2 if i % 2 else 1), base - (1 if i % 2 else 2), base + 0.1
+        bars.append(isc.Bar60(timestamp=ts, open=o, high=h, low=lo, close=c, volume=1))
+    return bars
+
+
+def _all(kinds):
+    return {s: _series(kinds.get(s, "up")) for s in isc.ALL_SYMBOLS}
+
+
+def _tech(result):
+    return next(g for g in result["groups"] if g["slug"] == "tech")
+
+
+def _dow(result):
+    return next(g for g in result["groups"] if g["slug"] == "dow")
+
+
+def test_groups_cover_requested_symbols():
+    by = {g["slug"]: g["symbols"] for g in isc.GROUPS}
+    assert by["tech"] == ["XLK", "SMH", "QQQ"]
+    assert by["dow"] == ["DIA", "XLV", "XLY", "XLF"]
+    assert set(isc.ALL_SYMBOLS) == {"SPY", "QQQ", "DIA", "IWM", "XLK", "SMH", "XLV", "XLY", "XLF"}
+
+
+def test_tech_group_detects_simultaneous_break():
+    r = isc.scan_all(_all({"XLK": "f2d", "SMH": "f2d"}))
+    pats = {(s["pattern"], s["direction"], s["count"]) for s in _tech(r)["simultaneous"]}
+    assert ("failed_2", "bullish", 2) in pats
+    # XLK/SMH are not index members: the index group must not see them
+    assert all(h.symbol in isc.INDEXES for s in r["simultaneous"] for h in s["hits"])
+    assert all(h.symbol in isc.INDEXES for h in r["individual"])
+
+
+def test_single_member_is_not_a_simultaneous_break():
+    r = isc.scan_all(_all({"XLK": "f2d"}))
+    assert not [s for s in _tech(r)["simultaneous"] if s["pattern"] == "failed_2"]
+
+
+def test_shared_symbol_counts_in_both_groups():
+    # QQQ + SMH fail together (tech); QQQ + SPY fail together (index)
+    r = isc.scan_all(_all({"QQQ": "f2d", "SMH": "f2d", "SPY": "f2d"}))
+    assert any(s["pattern"] == "failed_2" for s in _tech(r)["simultaneous"])
+    assert any(s["pattern"] == "failed_2" for s in r["simultaneous"])
+
+
+def test_hits_on_different_bars_are_not_paired():
+    data = _all({"XLV": "f2d", "XLY": "f2d"})
+    data["XLY"] = data["XLY"][:-1] + [data["XLY"][-1]]  # same
+    # lag XLY by one bar: drop its newest bar and re-pattern the previous one
+    lagged = _series("f2d", n=5)
+    data["XLY"] = lagged
+    r = isc.scan_all(data)
+    assert not [s for s in _dow(r)["simultaneous"] if s["pattern"] == "failed_2"]
+
+
+def test_group_dedup_is_namespaced_and_allows_third_member():
+    r = isc.scan_all(_all({"XLV": "f2d", "XLY": "f2d"}))
+    sent = {}
+    first = isc._filter_new(r, sent)
+    assert [s for s in _dow(first)["simultaneous"] if s["pattern"] == "failed_2"]
+    isc._record_sent(first, sent)
+    again = isc._filter_new(r, sent)
+    assert not [s for s in _dow(again)["simultaneous"] if s["pattern"] == "failed_2"]
+    # QQQ's tech-group key must not collide with the index-group key
+    h = _tech(r)["overview"][0]
+    assert isc._group_sent_key("tech", isc.PatternHit(
+        symbol="QQQ", bar_time=h.bar_time, pattern="failed_2", direction="bullish",
+        bar_type="F2d", combo="x", close=1)) != isc._sent_key(isc.PatternHit(
+        symbol="QQQ", bar_time=h.bar_time, pattern="failed_2", direction="bullish",
+        bar_type="F2d", combo="x", close=1))
+    # a third member joining the same bar re-sends the full set
+    r3 = isc.scan_all(_all({"XLV": "f2d", "XLY": "f2d", "XLF": "f2d"}))
+    upd = isc._filter_new(r3, sent)
+    f2 = [s for s in _dow(upd)["simultaneous"] if s["pattern"] == "failed_2"]
+    assert f2 and f2[0]["count"] == 3
+
+
+def test_alert_has_group_section_with_index_status():
+    r = isc.scan_all(_all({"XLK": "f2d", "SMH": "f2d"}))
+    r["scan_time"] = datetime(2026, 11, 16, 12, 56, tzinfo=ET)
+    r["missing"] = []
+    msgs = isc.format_alert(isc._filter_new(r, {}))
+    text = "".join(msgs)
+    assert "INDEX STATUS" in text                         # index block still present
+    assert "TECH SIMULTANEOUS BREAKS" in text and "XLK" in text and "SMH" in text
+    assert "DOW &amp; SECTORS SIMULTANEOUS BREAKS" not in text   # nothing there
+    assert all(len(m) <= isc.MAX_LEN for m in msgs)
+
+
+def test_alert_flags_missing_group_member():
+    r = isc.scan_all({**_all({"XLK": "f2d", "SMH": "f2d"}), "QQQ": []})
+    r["scan_time"] = datetime(2026, 11, 16, 12, 56, tzinfo=ET)
+    r["missing"] = ["QQQ"]
+    text = "".join(isc.format_alert(isc._filter_new(r, {})))
+    assert "No data for QQQ" in text

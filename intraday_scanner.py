@@ -18,6 +18,12 @@ conviction intraday signal in The Strat framework.
 Every alert shows ALL four indexes (SPY, QQQ, DIA, IWM) so you always
 have the full market picture before entering a trade.
 
+Extra simultaneous-break groups (GROUPS below) are scanned in the same run and
+appended to the same Telegram alert:
+  * TECH            XLK · SMH · QQQ
+  * DOW & SECTORS   DIA · XLV · XLY · XLF
+Only simultaneous breaks are reported for these groups (no single-name noise).
+
 Usage:
     python intraday_scanner.py                # scan & alert
     python intraday_scanner.py --dry-run      # print without sending
@@ -58,6 +64,16 @@ logger = logging.getLogger("intraday")
 # Constants
 # ---------------------------------------------------------------------------
 INDEXES = ["SPY", "QQQ", "DIA", "IWM"]
+
+# Extra simultaneous-break groups, sent in the same alert as the index group.
+# 'slug' namespaces the dedup keys, because QQQ and DIA sit in two groups and a
+# hit sent for one group must not suppress it in the other. 'min' = how many
+# members must show the same pattern/direction on the same bar.
+GROUPS = [
+    {"slug": "tech", "name": "TECH", "symbols": ["XLK", "SMH", "QQQ"], "min": 2},
+    {"slug": "dow",  "name": "DOW & SECTORS", "symbols": ["DIA", "XLV", "XLY", "XLF"], "min": 2},
+]
+ALL_SYMBOLS = list(dict.fromkeys(INDEXES + [s for g in GROUPS for s in g["symbols"]]))
 ET = ZoneInfo("America/New_York")
 TV = "https://www.tradingview.com/chart/?symbol="
 API = "https://api.telegram.org/bot{token}/sendMessage"
@@ -371,54 +387,65 @@ def _detect_patterns(bars: list[Bar60], symbol: str) -> tuple[list[PatternHit], 
 # ---------------------------------------------------------------------------
 # Simultaneous break detection
 # ---------------------------------------------------------------------------
-def scan_all(bar_data: dict[str, list[Bar60]]) -> dict:
-    """Run pattern detection on every index and find simultaneous breaks.
+def _group_sims(all_hits: dict[str, list[PatternHit]], symbols: list[str],
+                min_n: int = 2) -> list[dict]:
+    """Find simultaneous breaks inside one group of symbols.
 
-    Returns a result dict with 'simultaneous', 'individual', 'overview',
-    and metadata.
+    Hits only count together when they are the same pattern, the same direction
+    AND on the same bar. (Grouping used to ignore the bar time, so a symbol whose
+    feed lagged one bar could be paired with a fresher bar from another.)
+    """
+    groups: dict[tuple, list[PatternHit]] = defaultdict(list)
+    for sym in symbols:
+        for h in all_hits.get(sym, []):
+            groups[(h.bar_time, h.pattern, h.direction)].append(h)
+    sims = [{"pattern": pat, "direction": d, "count": len(hits),
+             "total": len(symbols), "hits": hits}
+            for (_bt, pat, d), hits in groups.items() if len(hits) >= min_n]
+    sims.sort(key=lambda s: (-s["count"], s["pattern"], s["direction"]))
+    return sims
+
+
+def scan_all(bar_data: dict[str, list[Bar60]]) -> dict:
+    """Run pattern detection on every symbol and find simultaneous breaks.
+
+    Returns a result dict with 'simultaneous', 'individual', 'overview' (the
+    four-index group, as before), 'groups' (the extra GROUPS) and metadata.
     """
     all_hits: dict[str, list[PatternHit]] = {}
-    overview: list[BarInfo] = []
+    infos: dict[str, BarInfo] = {}
 
-    for sym in INDEXES:
+    for sym in ALL_SYMBOLS:
         bars = bar_data.get(sym, [])
-        if bars:
-            hits, bar_info = _detect_patterns(bars, sym)
-            all_hits[sym] = hits
-            if bar_info:
-                overview.append(bar_info)
-        else:
-            all_hits[sym] = []
+        hits, bar_info = _detect_patterns(bars, sym) if bars else ([], None)
+        all_hits[sym] = hits
+        if bar_info:
+            infos[sym] = bar_info
 
-    # Group by (pattern, direction) to find simultaneous occurrences
-    groups: dict[tuple[str, str], list[PatternHit]] = defaultdict(list)
-    for sym, hits in all_hits.items():
-        for h in hits:
-            groups[(h.pattern, h.direction)].append(h)
+    # --- The four-index group (unchanged behaviour) ---------------------
+    overview = [infos[s] for s in INDEXES if s in infos]
+    simultaneous = _group_sims(all_hits, INDEXES, 2)
 
-    simultaneous = []
-    for (pattern, direction), hits in sorted(groups.items()):
-        if len(hits) >= 2:
-            simultaneous.append({
-                "pattern": pattern,
-                "direction": direction,
-                "count": len(hits),
-                "total": len(INDEXES),
-                "hits": hits,
-            })
-    simultaneous.sort(key=lambda s: (-s["count"], s["pattern"]))
-
-    # Individual hits = anything NOT part of a simultaneous group
+    # Individual hits = index hits NOT part of a simultaneous group
     sim_keys: set[tuple[str, str]] = set()
     for s in simultaneous:
         for h in s["hits"]:
             sim_keys.add((h.symbol, h.pattern))
 
     individual = [
-        h for sym_hits in all_hits.values()
-        for h in sym_hits
+        h for sym in INDEXES for h in all_hits[sym]
         if (h.symbol, h.pattern) not in sim_keys
     ]
+
+    # --- Extra groups: simultaneous breaks only -------------------------
+    groups = []
+    for g in GROUPS:
+        groups.append({
+            "slug": g["slug"], "name": g["name"], "symbols": g["symbols"],
+            "overview": [infos[s] for s in g["symbols"] if s in infos],
+            "missing": [s for s in g["symbols"] if not bar_data.get(s)],
+            "simultaneous": _group_sims(all_hits, g["symbols"], g["min"]),
+        })
 
     scan_time = datetime.now(ET)
 
@@ -431,6 +458,7 @@ def scan_all(bar_data: dict[str, list[Bar60]]) -> dict:
     return {
         "simultaneous": simultaneous,
         "individual": individual,
+        "groups": groups,
         "all_hits": all_hits,
         "overview": overview,
         "scan_time": scan_time,
@@ -462,8 +490,9 @@ def format_alert(result: dict) -> list[str]:
     sim = result["simultaneous"]
     ind = result["individual"]
     overview = result.get("overview", [])
+    groups = [g for g in result.get("groups", []) if g["simultaneous"]]
 
-    if not sim and not ind:
+    if not sim and not ind and not groups:
         return []
 
     ts = result["scan_time"].strftime("%Y-%m-%d %H:%M ET")
@@ -526,6 +555,31 @@ def format_alert(result: dict) -> list[str]:
                 f'  <code>{html.escape(h.combo)}</code> @ {_fmt(h.close)}'
                 f'{" — " + html.escape(h.detail) if h.detail else ""}')
 
+    # --- Extra groups (TECH, DOW & SECTORS): breaks only ------------------
+    for g in groups:
+        blocks.append(f"\n\n<b>⚡ {html.escape(g['name'])} SIMULTANEOUS BREAKS</b>"
+                      f"  <i>({html.escape(' · '.join(g['symbols']))})</i>")
+        if g.get("missing"):
+            blocks.append(f"\n⚠️ <i>No data for {html.escape(', '.join(g['missing']))} "
+                          f"(feed error).</i>")
+        for bi in g["overview"]:
+            link = TV + urllib.parse.quote(bi.symbol)
+            pat_tag = f"  ← <i>{', '.join(bi.patterns)}</i>" if bi.patterns else ""
+            blocks.append(
+                f'\n  <a href="{link}"><b>{html.escape(bi.symbol)}</b></a>'
+                f'  <code>{html.escape(bi.combo)}</code>'
+                f'  @ {_fmt(bi.close)}  {_dir_emoji(bi.direction)}{pat_tag}')
+        for s_ in g["simultaneous"]:
+            label = PATTERN_LABELS.get(s_["pattern"], s_["pattern"])
+            blocks.append(
+                f"\n\n{_dir_emoji(s_['direction'])} <b>{html.escape(label)}</b> · "
+                f"{s_['direction'].upper()} ({s_['count']}/{s_['total']})")
+            for h in s_["hits"]:
+                link = TV + urllib.parse.quote(h.symbol)
+                blocks.append(
+                    f'\n  <a href="{link}">{html.escape(h.symbol)}</a> '
+                    f'<code>{html.escape(h.combo)}</code> @ {_fmt(h.close)}')
+
     # Merge blocks and split into messages under Telegram's limit
     text = "".join(blocks)
     msgs: list[str] = []
@@ -548,6 +602,11 @@ def _sent_key(h: PatternHit) -> str:
     """Unique key for a pattern hit: bar time + pattern + symbol."""
     bar_iso = h.bar_time.strftime("%Y-%m-%dT%H:%M")
     return f"{bar_iso}|{h.pattern}|{h.direction}|{h.symbol}"
+
+
+def _group_sent_key(slug: str, h: PatternHit) -> str:
+    """Dedup key for an extra-group hit; namespaced so QQQ/DIA can sit in two groups."""
+    return f"{slug}|{_sent_key(h)}"
 
 
 def _filter_new(result: dict, sent: dict) -> dict:
@@ -581,10 +640,22 @@ def _filter_new(result: dict, sent: dict) -> dict:
                 if (h.symbol, h.pattern) not in sim_keys:
                     demoted.append(h)
 
+    # Extra groups: a group break is (re)sent when it has at least one hit not
+    # yet sent AND 2+ members in total; the full set is shown, so a third member
+    # joining later on the same bar updates the picture instead of vanishing.
+    new_groups = []
+    for g in result.get("groups", []):
+        keep = []
+        for s in g["simultaneous"]:
+            if any(_group_sent_key(g["slug"], h) not in sent for h in s["hits"]):
+                keep.append(s)
+        new_groups.append({**g, "simultaneous": keep})
+
     return {
         **result,
         "simultaneous": new_sim,
         "individual": new_ind + demoted,
+        "groups": new_groups,
     }
 
 
@@ -596,6 +667,10 @@ def _record_sent(result: dict, sent: dict) -> None:
             sent[_sent_key(h)] = {"at": now, "sim": True}
     for h in result["individual"]:
         sent[_sent_key(h)] = {"at": now, "sim": False}
+    for g in result.get("groups", []):
+        for s in g["simultaneous"]:
+            for h in s["hits"]:
+                sent[_group_sent_key(g["slug"], h)] = {"at": now, "sim": True}
 
 
 # ---------------------------------------------------------------------------
@@ -639,7 +714,7 @@ def run(results_dir: Path, *, dry_run: bool = False,
         return {"status": "market_closed", "sent": 0}
 
     # --- Fetch data -------------------------------------------------------
-    bar_data = fetch_bars_with_retry(INDEXES, days=5)
+    bar_data = fetch_bars_with_retry(ALL_SYMBOLS, days=5)
     bar_data = {sym: drop_forming_bars(b) for sym, b in bar_data.items()}
     if not bar_data or all(len(b) == 0 for b in bar_data.values()):
         logger.error("No bar data fetched.")
@@ -660,9 +735,11 @@ def run(results_dir: Path, *, dry_run: bool = False,
             pass
 
     filtered = _filter_new(result, sent)
-    new_sim = len(filtered["simultaneous"])
+    new_group_sims = sum(len(g["simultaneous"]) for g in filtered["groups"])
+    new_sim = len(filtered["simultaneous"]) + new_group_sims
     new_ind = len(filtered["individual"])
-    new_total = sum(len(s["hits"]) for s in filtered["simultaneous"]) + new_ind
+    new_total = (sum(len(s["hits"]) for s in filtered["simultaneous"]) + new_ind
+                 + sum(len(s["hits"]) for g in filtered["groups"] for s in g["simultaneous"]))
 
     summary = {
         "status": "ok",
