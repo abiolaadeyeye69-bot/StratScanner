@@ -580,6 +580,18 @@ def format_alert(result: dict) -> list[str]:
                     f'\n  <a href="{link}">{html.escape(h.symbol)}</a> '
                     f'<code>{html.escape(h.combo)}</code> @ {_fmt(h.close)}')
 
+    # --- Footer: groups with no new break, so silence is never ambiguous ---
+    quiet = [g for g in result.get("groups", []) if not g["simultaneous"]]
+    if quiet:
+        blocks.append("\n")
+        for g in quiet:
+            bars = " · ".join(f"{html.escape(bi.symbol)} {html.escape(bi.cc_display)}"
+                              for bi in g["overview"])
+            warn = (f" ⚠️ no data: {html.escape(', '.join(g['missing']))}"
+                    if g.get("missing") else "")
+            blocks.append(f"\n<i>{html.escape(g['name'])}: no new simultaneous break</i>"
+                          f"  <code>{bars}</code>{warn}")
+
     # Merge blocks and split into messages under Telegram's limit
     text = "".join(blocks)
     msgs: list[str] = []
