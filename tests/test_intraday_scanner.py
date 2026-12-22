@@ -196,3 +196,29 @@ def test_alert_flags_missing_group_member():
     r["missing"] = ["QQQ"]
     text = "".join(isc.format_alert(isc._filter_new(r, {})))
     assert "No data for QQQ" in text
+
+
+def test_footer_lists_quiet_groups_only():
+    r = isc.scan_all(_all({"XLK": "f2d", "SMH": "f2d"}))     # TECH breaks, DOW is quiet
+    r["scan_time"] = datetime(2026, 11, 16, 12, 56, tzinfo=ET)
+    r["missing"] = []
+    text = "".join(isc.format_alert(isc._filter_new(r, {})))
+    assert "DOW &amp; SECTORS: no new simultaneous break" in text
+    assert "TECH: no new simultaneous break" not in text      # TECH already has its section
+    assert "DIA 2u" in text and "XLF 2u" in text              # current bar per member
+
+
+def test_footer_present_when_only_index_alert_goes_out():
+    r = isc.scan_all(_all({"SPY": "f2d", "QQQ": "f2d"}))
+    r["scan_time"] = datetime(2026, 11, 16, 12, 56, tzinfo=ET)
+    r["missing"] = []
+    f = isc._filter_new(r, {})
+    f["groups"] = [dict(g, simultaneous=[]) for g in f["groups"]]   # no group break
+    text = "".join(isc.format_alert(f))
+    assert "TECH: no new simultaneous break" in text and "DOW &amp; SECTORS: no new simultaneous break" in text
+
+
+def test_no_alert_means_no_footer():
+    r = isc.scan_all(_all({}))
+    r["scan_time"] = datetime(2026, 11, 16, 12, 56, tzinfo=ET)
+    assert isc.format_alert(isc._filter_new(r, {})) == []
