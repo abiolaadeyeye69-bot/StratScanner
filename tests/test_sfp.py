@@ -339,7 +339,7 @@ class TestSwingLengthOverrides:
         """detect_sfp with the actual default monthly override, on exactly
         4 bars, should run (not skip for insufficient data) and be able
         to detect a formation."""
-        config = ScannerConfig()  # real defaults: M -> length 1
+        config = ScannerConfig(sfp_enabled=True)  # real defaults otherwise: M -> length 1
         bars = _agg_bars([
             (100, 105, 95, 98),
             (98, 102, 80, 85),      # pivot low candidate (low=80)
@@ -355,7 +355,7 @@ class TestSwingLengthOverrides:
         assert formed[0].bar_index == 3
 
     def test_monthly_included_in_default_sfp_timeframes(self):
-        config = ScannerConfig()
+        config = ScannerConfig(sfp_enabled=True)
         assert "M" in config.sfp_timeframes
 
     def test_scan_ticker_sfp_runs_monthly_on_default_history(self):
@@ -365,7 +365,7 @@ class TestSwingLengthOverrides:
         prices = [(100 + i * 0.1, 102 + i * 0.1, 98 + i * 0.1, 101 + i * 0.1)
                    for i in range(90)]
         daily = _daily_bars(prices)
-        config = ScannerConfig()  # defaults: sfp_timeframes includes "M"
+        config = ScannerConfig(sfp_enabled=True)  # defaults: sfp_timeframes includes "M"
         result = scan_ticker_sfp("TEST", daily, config)
         assert "M" in result.tf_results
         assert result.tf_results["M"].bar_count >= 3
@@ -420,6 +420,7 @@ class TestScanTickerSFP:
         daily = _daily_bars(setup)
         config = ScannerConfig(
             enabled_timeframes=["D"],
+            sfp_enabled=True,
             sfp_timeframes=["D"],
             sfp_swing_length=2,
         )
@@ -444,14 +445,14 @@ class TestScanTickerSFP:
         prices = [(100 + i * 0.1, 102 + i * 0.1, 98 + i * 0.1, 101 + i * 0.1)
                    for i in range(90)]
         daily = _daily_bars(prices)
-        config = ScannerConfig(sfp_timeframes=["D", "W"], sfp_swing_length=3)
+        config = ScannerConfig(sfp_enabled=True, sfp_timeframes=["D", "W"], sfp_swing_length=3)
         result = scan_ticker_sfp("TEST", daily, config)
         assert "D" in result.tf_results
         assert "W" in result.tf_results
 
     def test_insufficient_data_skips_tf(self):
         daily = _daily_bars([(100, 102, 98, 101)] * 3)
-        config = ScannerConfig(sfp_timeframes=["D"], sfp_swing_length=5)
+        config = ScannerConfig(sfp_enabled=True, sfp_timeframes=["D"], sfp_swing_length=5)
         result = scan_ticker_sfp("TEST", daily, config)
         assert result.tf_results["D"].events == []
 
