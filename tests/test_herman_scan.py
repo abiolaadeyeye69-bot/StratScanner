@@ -70,13 +70,15 @@ def test_end_to_end_with_fake_feeds(tmp_path):
         assert r["dir"] in ("bullish", "bearish") and r["pat"] in ("Sweep", "C2", "C3")
         assert 0 <= r["age"] <= {"M": 0, "W": 0, "D": 0, "4H": 1, "60": 6}[r["tf"]]
         if r["pat"] == "C2":
-            assert r["status"] in ("armed", "confirmed", "invalidated", "expired",
+            assert r["status"] in ("forming", "armed", "confirmed", "invalidated", "expired",
                                    "failed", "no_room", "no_level", "no_data")
         if r["sym"] in ("SPY", "QQQ", "IWM"):
             assert r["sym"] not in r.get("psp", []) and r["sym"] not in r.get("smt", [])
     daily_rows = [r for r in res["rows"] if r["tf"] == "D"]
     assert all(r["age"] == 0 for r in daily_rows)
     assert any("psp" in r for r in res["rows"])
+    forming = [r for r in res["rows"] if r.get("forming")]
+    assert all(r["tf"] in ("W", "M") and r["age"] == 0 for r in forming)
 
 
 def test_feed_outage_is_refused(tmp_path):

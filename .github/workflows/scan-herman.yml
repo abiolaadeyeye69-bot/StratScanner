@@ -1,14 +1,15 @@
 name: Herman Setups Scan (Stocks)
 
 # Runs herman_scan.py (sweep / C2 / C3 / confirmed C2+CISD setups) over the
-# stock universe on M / W / D / 4H / 60m candles. 22:30 UTC is after the US
-# close in both EDT and EST, after the nightly scan (21:00 UTC) that supplies
-# the universe, and after the Strat Targets scan (21:40 UTC). Data is Yahoo
-# Finance (no API key).
+# stock universe on M / W / D / 4H / 60m candles, plus the still-forming weekly and
+# monthly candle. Scheduled at the same time as the Daily STRAT Scan (21:00 UTC,
+# US market close); the shared "results-publish" concurrency group makes the two
+# runs queue behind each other instead of pushing at once. Data is Yahoo Finance
+# (no API key).
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"
+    - cron: "0 21 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
