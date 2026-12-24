@@ -203,7 +203,7 @@ class ScannerConfig:
     # Not part of TheStrat v3.1.1 — a distinct liquidity-sweep/reversal
     # detector bolted onto the same scanner infrastructure.  Field names
     # map 1-to-1 to the LuxAlgo Pine Script inputs where one exists.
-    sfp_enabled: bool = True                 # master toggle for this detector
+    sfp_enabled: bool = False                # OFF: the SFP page now uses herman.py (see herman_scan.py). Set True to bring back the LuxAlgo pivot SFP.
     sfp_swing_length: int = 5                # 'len' — pivot lookback (left bars),
                                               # default used for any TF not listed
                                               # in sfp_swing_length_overrides
