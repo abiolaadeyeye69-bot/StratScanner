@@ -448,6 +448,9 @@ def evaluate_candle(
     return rows
 
 
+FORMING_TFS = ("W", "M")        # the still-open candle is also evaluated on these
+
+
 def scan_symbol(
     candles: list[Candle],
     lower: list[Bar],
@@ -456,16 +459,29 @@ def scan_symbol(
     indices: Optional[dict[str, dict[datetime, Candle]]] = None,
     self_sym: str = "",
 ) -> list[dict]:
-    """Rows for every closed candle within MAX_AGE of the newest closed one."""
+    """Rows for every closed candle within MAX_AGE of the newest closed one.
+
+    On FORMING_TFS the candle that is still open is evaluated too, with the latest
+    close standing in for its close. Those rows carry forming=True and age 0, and a
+    C2's setup state is reported as "forming" (the computed state is kept in
+    cisd_status) because the candle's colour and close can still change.
+    """
     closed_n = len(candles) if (candles and candles[-1].done) else len(candles) - 1
-    if closed_n < 2:
-        return []
     rows: list[dict] = []
-    for back in range(MAX_AGE[tf] + 1):
-        k = closed_n - 1 - back
-        if k < 1:
-            break
-        for r in evaluate_candle(candles, lower, k, strict_c3, indices, self_sym):
-            r["age"] = back
+    if closed_n >= 2:
+        for back in range(MAX_AGE[tf] + 1):
+            k = closed_n - 1 - back
+            if k < 1:
+                break
+            for r in evaluate_candle(candles, lower, k, strict_c3, indices, self_sym):
+                r["age"] = back
+                rows.append(r)
+    if tf in FORMING_TFS and candles and not candles[-1].done and len(candles) >= 2:
+        for r in evaluate_candle(candles, lower, len(candles) - 1, strict_c3, indices, self_sym):
+            r["age"] = 0
+            r["forming"] = True
+            if r["pat"] == "C2":
+                r["cisd_status"] = r.get("status")
+                r["status"] = "forming"
             rows.append(r)
     return rows

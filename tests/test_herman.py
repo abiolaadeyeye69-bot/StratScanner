@@ -164,3 +164,24 @@ def test_weekly_and_intraday_builders():
     h60 = [Bar(start + timedelta(minutes=60 * i), 1, 2, 0.5, 1.5) for i in range(7)]
     c4 = hm.build_intraday_candles(h60, "4H", datetime(2026, 1, 6, 0, 0, tzinfo=UTC))
     assert len(c4) == 2 and (c4[0].hi - c4[0].lo) == 4 and (c4[1].hi - c4[1].lo) == 3
+
+
+def test_forming_weekly_candle_is_evaluated_and_provisional():
+    # prior week red, this week (still open) sweeps its low and is back inside
+    prev = Candle(T0, T0 + timedelta(days=7), 10, 11, 8, 9, True, 8, 11)
+    cur = Candle(T0 + timedelta(days=7), T0 + timedelta(days=14), 9, 10, 7, 9.5, False, 7, 10)
+    rows = hm.scan_symbol([prev, cur], [], "W")
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["forming"] is True and r["age"] == 0 and r["pat"] == "C2"
+    assert r["status"] == "forming" and r["cisd_status"] in ("no_data", "no_level", "armed", "confirmed")
+
+
+def test_forming_ignored_on_other_timeframes_and_when_closed():
+    prev = Candle(T0, T0 + timedelta(hours=1), 10, 11, 8, 9, True, 8, 11)
+    cur = Candle(T0 + timedelta(hours=1), T0 + timedelta(hours=2), 9, 10, 7, 9.5, False, 7, 10)
+    assert hm.scan_symbol([prev, cur], [], "D") == []
+    assert hm.scan_symbol([prev, cur], [], "60") == []
+    closed = Candle(cur.t, cur.end, 9, 10, 7, 9.5, True, 7, 10)
+    rows = hm.scan_symbol([prev, closed], [], "W")
+    assert rows and not rows[0].get("forming")
